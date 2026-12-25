@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLeak — Check your Git for secrets your AI agent leaked</title>
+<meta name="description" content="Your AI coding agent may have leaked your keys. Paste a public GitHub repo, get a simple-English analysed report and a fix prompt for your AI CLI. Scan runs in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#pricing">Pricing</a>
+    <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Discover → Close → Prove</p>
+    <h1>Your AI coding agent may have leaked your keys. Check in 30 seconds.</h1>
+    <p class="lede">Claude Code, Cursor, Codex and friends save approved commands and config into repo files. If a command held a password or API key, the secret went with it — and got committed. Paste a public repo and we analyse the agent files, in your browser.</p>
+
+    <form id="scan-form" novalidate>
+      <label for="repo-input">Public GitHub repo URL</label>
+      <div class="scan-row">
+        <input id="repo-input" name="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="github.com/owner/repo" aria-describedby="scan-hint scan-error">
+        <button id="scan-button" type="submit">Check leaks</button>
+      </div>
+      <p id="scan-hint" class="hint">No sign-in. Try our own repo:
+        <button type="button" class="linklike" id="try-own">jarvuuy-max/agentleak</button>
+        · Public repos only for now — private “Check my Git” is coming.</p>
+      <p id="scan-error" class="error" role="alert" hidden></p>
+      <p id="scan-progress" class="progress" aria-live="polite" hidden></p>
+    </form>
+
+    <ul class="trust-row" aria-label="Privacy promises">
+      <li>Scan runs in your browser</li>
+      <li>Read-only, public files only</li>
+      <li>Secrets never stored or sent to us</li>
+      <li>Critical findings never paywalled</li>
+    </ul>
+  </section>
+
+  <section id="report" class="report" aria-live="polite" hidden></section>
+
+  <section id="how" class="section">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Paste a public repo URL.</strong> We list its files through GitHub's public API and download only agent config files — never the whole repo.</li>
+      <li><strong>We analyse locally.</strong> The open-source AgentLeak scanner runs in your browser: known key formats, passwords hidden inside shell commands, MCP env/args, and risky agent permissions.</li>
+      <li><strong>You fix with your AI.</strong> Get a simple-English report plus a ready fix prompt to hand to Claude Code, Cursor, Codex or your CLI. Rotate first, then re-check.</li>
+    </ol>
+
+    <h3>What we check</h3>
+    <p class="chips" aria-label="Files checked">
+      <code>.claude/settings.local.json</code><code>.claude/settings.json</code><code>CLAUDE.md</code><code>AGENTS.md</code><code>.mcp.json</code><code>.cursor/mcp.json</code><code>.cursor/rules/</code><code>.codex/config.toml</code><code>.gemini/settings.json</code><code>.vscode/mcp.json</code><code>.windsurf/mcp.json</code><code>.github/copilot-instructions.md</code><code>.env</code><code>.gitignore</code>
+    </p>
+    <p class="muted">Basic scan scope: current files on the default branch. Git history, forks and exposure timeline are the coming deep scan — a clean basic result is not a guarantee the whole repo is safe.</p>
+  </section>
+
+  <section id="privacy" class="section">
+    <h2>Privacy, plainly</h2>
+    <ul class="cards">
+      <li><strong>In your browser.</strong> Files go from GitHub to your device. Our server never sees your repo or your secrets — this page is a static site.</li>
+      <li><strong>Redacted always.</strong> Findings show a short prefix and length, never the secret value. The fix prompt contains no secret values either.</li>
+      <li><strong>Read-only.</strong> We never write to your repo. Fixes are done by your own agent, under your control.</li>
+      <li><strong>Open source.</strong> The scanner is MIT-licensed. Read the rules, run the CLI, check our work.</li>
+    </ul>
+  </section>
+
+  <section id="pricing" class="section">
+    <h2>Pricing</h2>
+    <div class="cards pricing">
+      <article>
+        <h3>Free for good</h3>
+        <p class="price">$0</p>
+        <ul>
+          <li>Public repo scan + analysed report</li>
+          <li>Critical findings shown fully (redacted)</li>
+          <li>“Fix it with your AI” prompt</li>
+          <li>Clean badge, open-source CLI</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Deep tools <span class="badge-soon">coming soon</span></h3>
+        <p class="price">5 free uses</p>
+        <ul>
+          <li>Git history + fork exposure scan</li>
+          <li>Rotation closure + proof receipt</li>
+          <li>Agency portfolio, weekly monitoring</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Lifetime <span class="badge-soon">coming soon</span></h3>
+        <p class="price">Pay once</p>
+        <ul>
+          <li>Unlimited deep tools, future updates</li>
+          <li>No subscription, ever</li>
+          <li>Checkout not open yet — no card asked today</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="early-users">
+    <h2 id="early-users">Early users</h2>
+    <p class="muted">AgentLeak just launched its first public slice, so there are no testimonials yet — and we won't invent any. If a scan helps you close a leak, tell us on
+      <a href="https://github.com/jarvuuy-max/agentleak/issues" target="_blank" rel="noopener">GitHub</a>
+      and, with your permission, your words will appear here.</p>
+  </section>
+</main>
+
+<footer>
+  <p>AgentLeak — Discover → Close → Prove. Open source (MIT) ·
+    <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a></p>
+  <p class="muted">Never paste a real secret into an issue, report or chat. Rotate first.</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

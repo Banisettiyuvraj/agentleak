@@ -1,1 +1,26 @@
-{"bin":{"agentleak":"./src/cli.ts"},"description":"Check your Git for secrets your AI coding agent leaked. Scanner core: analysed findings, simple-English summary, fix prompt for your AI CLI.","engines":{"node":">=22.6"},"exports":{".":"./src/index.ts"},"license":"MIT","name":"@agentleak/scanner","scripts":{"scan":"node src/cli.ts","test":"node --test test/*.test.ts"},"type":"module","version":"0.1.0"}
+{
+  "bin": {
+    "agentleak": "./src/cli.ts"
+  },
+  "description": "Check your Git for secrets your AI coding agent leaked. Scanner core: analysed findings, simple-English summary, fix prompt for your AI CLI.",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "license": "MIT",
+  "name": "@agentleak/scanner",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "preview": "npm run build:web && node scripts/preview.mjs",
+    "dev": "npm run preview",
+    "scan": "node src/cli.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "type": "module",
+  "version": "0.2.0",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

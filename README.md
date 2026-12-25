@@ -14,11 +14,14 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 0 (scanner core)
+## Status: Slice 1 (scanner core + public-scan website)
 
-This repo currently contains the scanner engine only — no website or
-extension yet. It is the shared core that the web app, Chrome extension,
-GitHub App, Action, and CLI will all use.
+The scanner engine (Slice 0) plus a static website (Slice 1): paste a
+public GitHub repo URL, agent files are fetched from GitHub and scanned
+**in your browser**, and you get a simple-English analysed report, a
+"Fix it with your AI" prompt, and a share block. No backend, no sign-in,
+secrets never leave your device. The same engine will power the Chrome
+extension, GitHub App, Action, and CLI.
 
 Implemented:
 
@@ -41,13 +44,24 @@ Implemented:
 
 ## Try it
 
-Requires Node.js ≥ 22.6 (native TypeScript support). No dependencies.
+Requires Node.js ≥ 22.6 (native TypeScript support). Scanner/CLI have no
+runtime dependencies; the website build uses esbuild (dev only).
 
 ```bash
-npm test                          # synthetic corpus: recall + false positives
+npm install                       # dev tooling (esbuild) for the website
+npm test                          # corpus + web logic tests
+npm run preview                   # build website, serve http://localhost:4173
 node src/cli.ts /path/to/repo     # scan a folder, redacted JSON report
 node src/cli.ts /path/to/repo --fix-prompt --agent=claude-code
 ```
+
+### Deploy the website (GitHub Pages)
+
+`.github/workflows/pages.yml` builds and deploys `dist/` on every push to
+`main`. One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+Custom domain (GitHub Student Developer Pack): add the domain in
+Settings → Pages, then point DNS at GitHub Pages per GitHub's docs.
+Hosting plan stays Student Pack + GitHub Pages, **not Vercel**.
 
 Exit code is `1` when critical findings exist (CI-friendly), `0` otherwise.
 
@@ -77,8 +91,8 @@ console.log(generateFixPrompt(report, "claude-code"));
 
 ## Roadmap
 
-1. **Slice 0 — scanner core + corpus** (this repo, in progress)
-2. Public repo URL scan on the web + analysed report + share loop
+1. **Slice 0 — scanner core + corpus** ✅
+2. **Slice 1 — public repo URL scan on the web + analysed report + share loop** ✅ (this repo)
 3. Chrome extension: "Check leaks" button on GitHub repo pages
 4. "Check my Git": GitHub App (read-only, selected repos), all-repo reports
 5. Rotation closure checklist + re-check + signed proof receipt
