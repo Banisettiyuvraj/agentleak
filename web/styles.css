@@ -102,3 +102,16 @@ footer{border-top:1px solid var(--line);padding:1.5rem clamp(1rem,5vw,3rem);colo
 .legal h1{max-width:none;font-size:clamp(1.8rem,4vw,2.6rem)}
 .legal h2{margin-top:2rem}
 .legal li{margin:.35rem 0}
+
+.deepbox{border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin-top:1.4rem;background:var(--panel2)}
+.text-input{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:.7rem .9rem;font-size:1rem}
+.badge-exposure{border-radius:999px;padding:.12rem .6rem;font-size:.75rem;font-weight:800;vertical-align:middle}
+.badge-exposure.present{background:#3a1d1d;color:var(--danger)}
+.badge-exposure.history{background:#3a2f14;color:var(--warn)}
+.badge-exposure.fork{background:#26374a;color:#93c5fd}
+.timeline{padding-left:1.2rem;display:grid;gap:.35rem}
+.alert-list{list-style:none;padding:0;display:grid;gap:.5rem}
+.alert{border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:var(--panel2)}
+.alert.critical{border-color:var(--danger)} .alert.warning{border-color:var(--warn)} .alert.good{border-color:var(--accent2)}
+.client-label{display:flex;gap:.5rem;align-items:center;color:var(--muted);font-weight:700}
+.client-input{max-width:180px;padding:.55rem .7rem}

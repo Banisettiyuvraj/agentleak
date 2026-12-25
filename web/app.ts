@@ -36,6 +36,23 @@ import {
   type SavedReport,
 } from "./closure.ts";
 
+import { runDeepScan, DEEP_CAPS, type DeepScanResult } from "./deep.ts";
+import {
+  loadWatchlist,
+  addToWatchlist,
+  removeFromWatchlist,
+  updateWatchEntry,
+  diffWatchEntry,
+  loadClientLabels,
+  setClientLabel,
+  loadAgencyName,
+  saveAgencyName,
+  buildPortfolio,
+  portfolioCsv,
+  whiteLabelHtml,
+  type WatchAlert,
+} from "./portfolio.ts";
+
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 const form = $<HTMLFormElement>("scan-form");
@@ -90,6 +107,8 @@ function renderLibrary(): void {
   if (!reports.length) {
     box.innerHTML = `<p class="muted">No saved reports in this browser yet. Run a scan and AgentLeak will save the score, verdict and redacted finding summaries here — never secret values.</p>
       <p class="muted">Saved-library metering: ${esc(meteringLabel(metering, "saved-library"))}.</p>`;
+    renderWatchlist();
+    renderAgency();
     return;
   }
   box.innerHTML = `
@@ -130,6 +149,8 @@ function renderLibrary(): void {
       });
     });
   });
+  renderWatchlist();
+  renderAgency();
 }
 
 function savedReportHtml(r: SavedReport): string {
@@ -239,6 +260,69 @@ function shareText(report: ScanReport): string {
   return `I checked my repo with AgentLeak: ${report.score}/100 (${report.verdict}). It scans agent config files for leaked keys, in your browser. Check yours: ${link}`;
 }
 
+function deepBoxHtml(fetched: FetchResult): string {
+  const metering = loadMetering(storage);
+  const watching = loadWatchlist(storage).some(
+    (e) => e.repo.toLowerCase() === currentRepo.toLowerCase(),
+  );
+  return `<div class="deepbox" id="deep-scan">
+    <h3>Deep scan: history, forks, timeline</h3>
+    <p class="muted">Basic scan sees current files only. Deep scan also checks git history of agent
+    files (a deleted secret is still readable there) and whether forks carry copies.
+    Caps: ${DEEP_CAPS.maxPaths} paths, ${DEEP_CAPS.maxHistoryFiles} historical files,
+    ${DEEP_CAPS.maxForksChecked} forks — partial results are labelled, never hidden.
+    Without sign-in GitHub allows about 60 API calls/hour per network, so sign in via
+    Check my Git for private repos and a higher limit.</p>
+    <div class="row">
+      <label for="deep-branch">Branch</label>
+      <input id="deep-branch" class="text-input" type="text" value="${esc(fetched.branch)}" spellcheck="false">
+      <button type="button" id="deep-button">Run deep scan</button>
+      <button type="button" class="secondary" id="watch-add">${watching ? "Watching ✓ (update)" : "Add to watchlist"}</button>
+      <span class="copied" id="deep-note" aria-live="polite"></span>
+    </div>
+    <p class="muted">Deep-scan metering: ${esc(meteringLabel(metering, "deep-scan"))}.</p>
+    <div id="deep-result" aria-live="polite"></div>
+  </div>`;
+}
+
+function deepResultHtml(result: DeepScanResult): string {
+  const badge = (status: string) =>
+    status === "still-present"
+      ? `<span class="badge-exposure present">still present</span>`
+      : status === "fork-copy"
+        ? `<span class="badge-exposure fork">fork copy</span>`
+        : `<span class="badge-exposure history">removed, still in history</span>`;
+  return `
+    <p><strong>Deep score ${result.deepScore}/100</strong> (basic ${result.currentScore}/100;
+    history-only criticals and fork copies deduct more — formula in README).
+    Branch <code>${esc(result.branch)}</code> · ${result.historyFilesScanned} historical file versions scanned ·
+    ${result.commitsListed} commits listed across ${result.pathsQueried} paths ·
+    forks checked ${result.forksChecked}/${result.forksTotal} · ${result.apiCalls} GitHub API calls.
+    ${result.oldestExposureDays !== undefined ? `Oldest exposure: <strong>${result.oldestExposureDays} days</strong>.` : "No dated exposure found in the sampled history."}
+    ${result.partial ? `<strong>Partial result</strong> — see notes below.` : ""}</p>
+    ${result.findings.length
+      ? result.findings.map(({ finding: f, exposure }) => `<article class="finding ${esc(f.severity)}">
+          <span class="sev ${esc(f.severity)}">${esc(f.severity)}</span> ${badge(exposure.status)}
+          ${exposure.forks.length ? `<span class="badge-exposure fork">in ${exposure.forks.length} fork(s)</span>` : ""}
+          <h4>${esc(f.title)}</h4>
+          <p><code>${esc(f.file)}${f.structuralPath ? ` · ${esc(f.structuralPath)}` : ""}</code>${f.redacted ? ` · evidence <code>${esc(f.redacted)}</code>` : ""}</p>
+          <p class="muted">${exposure.firstSeen ? `First seen ${esc(exposure.firstSeen.slice(0, 10))}` : "First seen: unknown (not in sampled history)"}
+          ${exposure.daysExposed !== undefined ? ` · exposed ~${exposure.daysExposed} days` : ""}
+          ${exposure.commitShas.length ? ` · commits ${exposure.commitShas.slice(0, 4).map((s) => `<code>${esc(s.slice(0, 7))}</code>`).join(" ")}` : ""}
+          ${exposure.forks.length ? ` · forks: ${exposure.forks.map(esc).join(", ")}` : ""}</p>
+          <p><strong>What it unlocks:</strong> ${esc(f.unlocks)}</p>
+        </article>`).join("")
+      : `<p><strong>No findings</strong> in current files, sampled history, or checked forks. Sampled is not exhaustive — see caps above.</p>`}
+    ${result.forksWithTargetFiles.length
+      ? `<h4>Forks carrying agent files</h4><ul>${result.forksWithTargetFiles.map((f) =>
+          `<li><code>${esc(f.fork)}</code> — ${f.targetFiles.length} agent file(s), ${f.critical} critical / ${f.findings} finding(s) in checked files</li>`).join("")}</ul>`
+      : ""}
+    <h4>Exposure timeline</h4>
+    <ol class="timeline">${result.timeline.map((t) =>
+      `<li><span class="muted">${esc(t.date.slice(0, 10))}</span> ${esc(t.label)}</li>`).join("")}</ol>
+    ${result.notes.length ? `<h4>Scope notes</h4><ul>${result.notes.map((n) => `<li class="muted">${esc(n)}</li>`).join("")}</ul>` : ""}`;
+}
+
 interface RenderOptions {
   previousReport?: ScanReport;
   diff?: ClosureDiff;
@@ -286,10 +370,12 @@ function renderReport(report: ScanReport, fetched: FetchResult, options: RenderO
     ${!report.findings.length ? `<p><strong>Clean.</strong> No leaked secrets or risky agent settings in the files checked.</p>` : ""}
 
     <p class="muted">Scope &amp; limits: basic scan of current agent files on this branch only.
-    Git history, forks and exposure timeline are not checked yet (deep scan coming).
+    Run the deep scan below for git history, forks and exposure timeline.
     ${fetched.truncated ? "Note: GitHub truncated this repo's file list, so some files may have been missed. " : ""}
     ${fetched.skippedLarge ? `${fetched.skippedLarge} oversized file(s) were skipped. ` : ""}
     A clean result is not a guarantee the whole repo is safe.</p>
+
+    ${deepBoxHtml(fetched)}
 
     ${closureHtml(report, options.diff)}
 
@@ -357,6 +443,51 @@ function renderReport(report: ScanReport, fetched: FetchResult, options: RenderO
   });
   document.getElementById("recheck-button")?.addEventListener("click", () => {
     void runRecheck(report, fetched, options.token);
+  });
+
+  // Wire Slice 6 deep scan + watchlist.
+  document.getElementById("watch-add")?.addEventListener("click", () => {
+    addToWatchlist(storage, currentRepo, { report });
+    renderWatchlist();
+    renderAgency();
+    const note = document.getElementById("deep-note");
+    if (note) note.textContent = "On your watchlist ✓ (this browser only — no background monitoring yet)";
+  });
+  document.getElementById("deep-button")?.addEventListener("click", async () => {
+    const btn = document.getElementById("deep-button") as HTMLButtonElement | null;
+    const note = document.getElementById("deep-note");
+    const out = document.getElementById("deep-result");
+    const branchInput = document.getElementById("deep-branch") as HTMLInputElement | null;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Deep scanning…";
+    }
+    try {
+      const ref = parseRepoInput(currentRepo);
+      const branch = branchInput?.value.trim();
+      if (branch) ref.branch = branch;
+      const sameBranch = !branch || branch === fetched.branch;
+      const result = await runDeepScan(ref, fetch, {
+        token: options.token,
+        currentReport: sameBranch ? report : undefined,
+        onProgress: (step) => {
+          if (note) note.textContent = step;
+        },
+      });
+      recordFeatureUse(storage, "deep-scan");
+      if (out) out.innerHTML = deepResultHtml(result);
+      if (note) note.textContent = result.partial ? "Deep scan done (partial — see notes)" : "Deep scan done ✓";
+    } catch (err) {
+      if (note) {
+        note.textContent =
+          err instanceof ScanError ? err.message : "Deep scan failed. Try again in a minute.";
+      }
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Run deep scan";
+      }
+    }
   });
 
   if (options.diff?.receiptEligible && options.previousReport) {
@@ -840,9 +971,166 @@ function renderLicenseStub(): void {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Slice 6: watchlist (monitoring groundwork) + agency portfolio
+// ---------------------------------------------------------------------------
+let watchAlerts: WatchAlert[] = [];
+
+function renderWatchlist(): void {
+  const box = document.getElementById("watchlist-body");
+  if (!box) return;
+  const entries = loadWatchlist(storage);
+  box.innerHTML = `
+    <form id="watch-form" class="row">
+      <label for="watch-input">Repo to watch</label>
+      <input id="watch-input" class="text-input" type="text" placeholder="owner/repo" spellcheck="false">
+      <button type="submit" class="secondary">Add to watchlist</button>
+    </form>
+    ${entries.length
+      ? `<ul class="library-list">${entries.map((e) => `<li>
+          <div><strong>${esc(e.repo)}</strong>
+          <span class="muted">${e.client ? `${esc(e.client)} · ` : ""}${e.lastCheckedAt
+            ? `last checked ${esc(e.lastCheckedAt.slice(0, 10))} · ${e.lastScore}/100 · ${esc(e.lastVerdict ?? "")} · ${e.lastCritical ?? 0} critical`
+            : "not checked yet"}</span></div>
+          <div class="row">
+            <button type="button" class="secondary watch-remove" data-repo="${esc(e.repo)}">Remove</button>
+          </div></li>`).join("")}</ul>
+        <div class="row">
+          <button type="button" id="watch-check">Check watchlist now</button>
+          <span class="copied" id="watch-note" aria-live="polite"></span>
+        </div>`
+      : `<p class="muted">Watchlist is empty. Add a repo here, or use “Add to watchlist” on any report.</p>`}
+    ${watchAlerts.length
+      ? `<h3>Change alerts</h3><ul class="alert-list">${watchAlerts.map((a) =>
+          `<li class="alert ${esc(a.level)}"><strong>${esc(a.repo)}:</strong> ${esc(a.message)}</li>`).join("")}</ul>`
+      : ""}`;
+  document.getElementById("watch-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = ($("watch-input") as HTMLInputElement).value.trim();
+    if (!value) return;
+    try {
+      const ref = parseRepoInput(value);
+      addToWatchlist(storage, `${ref.owner}/${ref.repo}`);
+      renderWatchlist();
+      renderAgency();
+    } catch (err) {
+      const note = document.getElementById("watch-note");
+      if (note) note.textContent = err instanceof ScanError ? err.message : "Invalid repo.";
+    }
+  });
+  box.querySelectorAll<HTMLButtonElement>(".watch-remove").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      removeFromWatchlist(storage, btn.dataset.repo ?? "");
+      renderWatchlist();
+      renderAgency();
+    });
+  });
+  document.getElementById("watch-check")?.addEventListener("click", () => void checkWatchlist());
+}
+
+async function checkWatchlist(): Promise<void> {
+  const btn = document.getElementById("watch-check") as HTMLButtonElement | null;
+  const note = document.getElementById("watch-note");
+  const entries = loadWatchlist(storage);
+  if (!entries.length) return;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+  }
+  watchAlerts = [];
+  const token = loadToken() ?? undefined;
+  for (const entry of entries) {
+    if (note) note.textContent = `Checking ${entry.repo}…`;
+    try {
+      const ref = parseRepoInput(entry.repo);
+      const fetched = await fetchRepoAgentFiles(ref, fetch, undefined, { token });
+      const report = scanFiles(fetched.files, { repoName: entry.repo });
+      watchAlerts.push(...diffWatchEntry(entry, report));
+      updateWatchEntry(storage, entry.repo, report);
+      saveReportToLibrary(storage, entry.repo, report, fetched.branch);
+    } catch (err) {
+      watchAlerts.push({
+        repo: entry.repo,
+        level: "warning",
+        message: err instanceof ScanError ? err.message : "Check failed; will retry next time.",
+      });
+    }
+  }
+  renderLibrary();
+  renderWatchlist();
+  renderAgency();
+}
+
+function renderAgency(): void {
+  const box = document.getElementById("agency-body");
+  if (!box) return;
+  const portfolio = buildPortfolio(loadSavedReports(storage), loadClientLabels(storage), loadWatchlist(storage));
+  const agencyName = loadAgencyName(storage);
+  if (!portfolio.totalRepos) {
+    box.innerHTML = `<p class="muted">No repos yet. Scan repos (public check, Check my Git, or watchlist) and they appear here, worst-first, ready to group by client.</p>`;
+    return;
+  }
+  box.innerHTML = `
+    <div class="summary-grid" aria-label="Portfolio summary">
+      <div><b>${portfolio.totalRepos}</b>repos</div>
+      <div><b>${portfolio.totalCritical}</b>open criticals</div>
+      <div><b>${portfolio.totalWarning}</b>warnings</div>
+      <div><b>${portfolio.cleanRepos}</b>clean</div>
+      <div><b>${portfolio.groups.length}</b>clients</div>
+    </div>
+    ${portfolio.groups.map((group) => `
+      <h3>${esc(group.client)} <span class="muted">· ${group.critical} critical · ${group.warning} warning${group.worstScore !== undefined ? ` · worst ${group.worstScore}/100` : ""}</span></h3>
+      <ul class="library-list">${group.repos.map((r) => `<li>
+        <div><strong>${esc(r.repo)}</strong>
+        <span class="muted">${r.score !== undefined ? `${r.score}/100 · ${esc(r.verdict ?? "")} · ${r.critical} critical · ${r.warning} warning` : "not scanned yet"}${r.scannedAt ? ` · ${esc(r.scannedAt.slice(0, 10))}` : ""}</span></div>
+        <label class="client-label">Client
+          <input class="text-input client-input" type="text" data-repo="${esc(r.repo)}"
+            value="${esc(r.client === "Unassigned" ? "" : r.client)}" placeholder="Client name">
+        </label>
+      </li>`).join("")}</ul>`).join("")}
+    <div class="row">
+      <label for="agency-name">Agency name (for white-label report)</label>
+      <input id="agency-name" class="text-input" type="text" value="${esc(agencyName)}" placeholder="Your agency">
+    </div>
+    <div class="row">
+      <button type="button" id="agency-html">Download white-label report (HTML)</button>
+      <button type="button" class="secondary" id="agency-csv">Download portfolio CSV</button>
+      <span class="copied" id="agency-note" aria-live="polite"></span>
+    </div>
+    <p class="muted">Exports are redacted (prefix + length only, never secret values) and built from the
+    latest saved scan per repo in this browser. The white-label report carries a small AgentLeak credit
+    line; Lifetime members will be able to remove it once checkout/entitlement launch.</p>`;
+  box.querySelectorAll<HTMLInputElement>(".client-input").forEach((inputEl) => {
+    inputEl.addEventListener("change", () => {
+      setClientLabel(storage, inputEl.dataset.repo ?? "", inputEl.value);
+      renderAgency();
+    });
+  });
+  const nameInput = document.getElementById("agency-name") as HTMLInputElement | null;
+  nameInput?.addEventListener("change", () => saveAgencyName(storage, nameInput.value));
+  document.getElementById("agency-html")?.addEventListener("click", () => {
+    const name = nameInput?.value.trim() ?? "";
+    saveAgencyName(storage, name);
+    downloadFile(
+      "agentleak-agency-report.html",
+      whiteLabelHtml(buildPortfolio(loadSavedReports(storage), loadClientLabels(storage), loadWatchlist(storage)), { agencyName: name }),
+      "text/html",
+    );
+  });
+  document.getElementById("agency-csv")?.addEventListener("click", () => {
+    downloadFile(
+      "agentleak-portfolio.csv",
+      portfolioCsv(buildPortfolio(loadSavedReports(storage), loadClientLabels(storage), loadWatchlist(storage))),
+      "text/csv",
+    );
+  });
+}
+
 renderLifetimeCta();
 renderLicenseStub();
 renderLibrary();
+renderWatchlist();
+renderAgency();
 
 if (cmgBody) {
   if (!isCheckMyGitConfigured()) {

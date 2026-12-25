@@ -14,7 +14,7 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 5 groundwork (scanner + website + extension + Check my Git + closure/proof + pricing/payments groundwork)
+## Status: Slice 6 (scanner + website + extension + Check my Git + closure/proof + pricing groundwork + deep scan/watchlist/agency)
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
@@ -50,6 +50,24 @@ real entitlement must be verified server-side), Terms/Privacy/Refund pages,
 and a merchant-of-record comparison with setup steps in
 [docs/payments-setup.md](docs/payments-setup.md) (recommendation: Dodo
 Payments; Paddle fallback; Lemon Squeezy closed to new sellers Nov 2026).
+Slice 6 adds client-side **deep scan + monitoring groundwork + agency
+portfolio**: from any report, deep scan checks git history of agent files
+(commits touching candidate paths, sampled historical versions scanned,
+exposure timeline with first-seen/days-exposed, still-present vs
+removed-but-in-history badges), fork copies (fork trees inspected, target
+files scanned), and an optional branch; caps are explicit (16 paths, 48
+historical files, 20 forks) and partial/rate-limited results are labelled.
+Deep score = basic score −20 per history-only critical (cap −40) −5 per
+finding copied into forks (cap −15). A local **watchlist** re-checks saved
+repos on click with change alerts — there is **no background/email
+monitoring yet** on the static site; the server design (GitHub App webhooks,
+installation tokens, private key in a secret manager, Student Pack hosting,
+redacted-only storage) is in
+[docs/monitoring-backend.md](docs/monitoring-backend.md). The **agency
+portfolio** groups scanned/watched repos by client label, worst-first, with
+white-label HTML and redacted CSV exports (small AgentLeak credit line;
+Lifetime removal later). Deep-scan metering counts finished runs,
+display-only like the rest until accounts/entitlement launch.
 The same engine will power the Action and CLI.
 
 Implemented:
@@ -76,6 +94,12 @@ Implemented:
 - Re-check diff (closed / still open / newly found), proof receipt when
   criticals close, saved reports + trend, display-only metering, and a
   permission-gated testimonial draft after a clean re-check.
+- Deep scan: git-history exposure timeline, fork-copy detection, branch
+  option, capped + partial-labelled, token optional for private repos.
+- Watchlist with one-click re-check + change alerts (local only; weekly
+  server monitoring designed in docs/monitoring-backend.md, not live).
+- Agency portfolio: client labels, worst-first summary, white-label HTML
+  report and redacted CSV export.
 
 ## Try it
 
@@ -157,7 +181,10 @@ do not scan in the extension; use Check my Git on the website.
    Yuvii picks a merchant of record and creates the product
    (docs/payments-setup.md). Core free forever, criticals never paywalled,
    one-time unlock, no subscription.
-7. Deep history/fork scan, weekly monitoring, agency portfolio
+7. **Slice 6 — Deep scan + monitoring groundwork + agency portfolio** ✅
+   client-side (history/forks/timeline, watchlist alerts, client labels,
+   white-label/CSV exports); weekly server monitoring designed, not live
+   (docs/monitoring-backend.md)
 8. GitHub Action + CLI release, benchmark vs Gitleaks/TruffleHog
 
 **Hosting plan:** domain and hosting through the GitHub Student Developer

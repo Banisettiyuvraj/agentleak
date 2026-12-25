@@ -15,6 +15,8 @@
     <a href="#how">How it works</a>
     <a href="#check-my-git">Check my Git</a>
     <a href="#library">Saved reports</a>
+    <a href="#watchlist">Watchlist</a>
+    <a href="#agency">Agency</a>
     <a href="#extension">Extension</a>
     <a href="#privacy">Privacy</a>
     <a href="#pricing">Pricing</a>
@@ -59,6 +61,22 @@
     <div id="library-body" class="library" aria-live="polite"></div>
   </section>
 
+  <section id="watchlist" class="section" aria-labelledby="watchlist-heading">
+    <h2 id="watchlist-heading">Watchlist <span class="badge-soon">monitoring groundwork — this browser only</span></h2>
+    <p>Save repos here and re-check them in one click. You get change alerts (new criticals, score moves) compared with the last check.
+    <strong>Honest limit:</strong> this static site cannot monitor in the background or email you yet — weekly server monitoring is designed in
+    <a href="https://github.com/jarvuuy-max/agentleak/blob/main/docs/monitoring-backend.md" target="_blank" rel="noopener">docs/monitoring-backend.md</a>
+    and switches on with the backend. Until then, “Check watchlist now” is the real thing, on your click.</p>
+    <div id="watchlist-body" class="library" aria-live="polite"></div>
+  </section>
+
+  <section id="agency" class="section" aria-labelledby="agency-heading">
+    <h2 id="agency-heading">Agency portfolio <span class="badge-soon">client labels + white-label export</span></h2>
+    <p>Every scanned or watched repo, grouped by client label, worst-first. Tag repos with a client name, then export a
+    white-label HTML report (print-to-PDF friendly) or a redacted CSV for your records. Built from the latest saved scan per repo in this browser — no secret values, ever.</p>
+    <div id="agency-body" class="library" aria-live="polite"></div>
+  </section>
+
   <section id="check-my-git" class="section" aria-labelledby="cmg-heading">
     <h2 id="cmg-heading">Check my Git <span class="badge-soon" id="cmg-badge">all your repos, private included</span></h2>
     <p>Sign in with GitHub and scan every repo you choose — public and private — in one go. You get one summary ranked worst-first, then a full analysed report per repo.</p>
@@ -82,7 +100,7 @@
     <p class="chips" aria-label="Files checked">
       <code>.claude/settings.local.json</code><code>.claude/settings.json</code><code>CLAUDE.md</code><code>AGENTS.md</code><code>.mcp.json</code><code>.cursor/mcp.json</code><code>.cursor/rules/</code><code>.codex/config.toml</code><code>.gemini/settings.json</code><code>.vscode/mcp.json</code><code>.windsurf/mcp.json</code><code>.github/copilot-instructions.md</code><code>.env</code><code>.gitignore</code>
     </p>
-    <p class="muted">Basic scan scope: current files on the default branch. Git history, forks and exposure timeline are the coming deep scan — a clean basic result is not a guarantee the whole repo is safe.</p>
+    <p class="muted">Basic scan scope: current files on the default branch. After a report, run the <strong>deep scan</strong> for git history, fork copies and exposure timeline (capped, partial results labelled) — a clean basic result is not a guarantee the whole repo is safe.</p>
   </section>
 
   <section id="privacy" class="section">
@@ -125,7 +143,7 @@
           <li>Weekly monitoring alerts</li>
           <li>Saved report library + score history</li>
         </ul>
-        <p class="muted">Uses will be per account, not per device; one finished run counts, opening a tool doesn't. Today metering is display-only in this browser and fixing is never blocked — some deep tools above are still being built.</p>
+        <p class="muted">Uses will be per account, not per device; one finished run counts, opening a tool doesn't. Today metering is display-only in this browser and fixing is never blocked. Deep scan, watchlist and agency portfolio are live client-side; weekly email monitoring arrives with the backend.</p>
       </article>
       <article>
         <h3>Lifetime <span class="badge-soon" id="lifetime-badge">launching soon</span></h3>

@@ -21,7 +21,7 @@
     "icons": "node scripts/make-icons.mjs"
   },
   "type": "module",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "devDependencies": {
     "esbuild": "^0.28.2"
   }
