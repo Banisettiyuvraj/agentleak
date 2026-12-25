@@ -1,1 +1,47 @@
-{"action":{"default_icon":{"128":"icons/icon128.png","16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"default_title":"AgentLeak — Check leaks"},"background":{"service_worker":"background.js"},"content_scripts":[{"js":["content.js"],"matches":["https://github.com/*"],"run_at":"document_idle"}],"description":"Check your Git for secrets your AI coding agent leaked. Analysed report per repo and a fix prompt for your AI CLI. Scan runs locally.","host_permissions":["https://github.com/*","https://api.github.com/*","https://raw.githubusercontent.com/*"],"icons":{"128":"icons/icon128.png","16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png"},"manifest_version":3,"name":"AgentLeak — Check leaks","permissions":["sidePanel","storage"],"side_panel":{"default_path":"panel.html"},"version":"0.4.0"}
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "AgentLeak — Check leaks"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://github.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Check your Git for secrets your AI coding agent leaked. Analysed report per repo, fix prompt for your AI CLI. Scan runs locally.",
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.github.com/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "AgentLeak — Check leaks",
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "version": "0.4.0"
+}
