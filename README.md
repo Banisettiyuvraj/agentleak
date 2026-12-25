@@ -14,7 +14,7 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 2 (scanner core + website + Chrome extension)
+## Status: Slice 3 (scanner + website + extension + Check my Git code)
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
@@ -23,7 +23,16 @@ public GitHub repo URL, agent files are fetched from GitHub and scanned
 secrets never leave your device. Slice 2 adds a Chrome extension (Manifest
 V3, side panel): a "Check leaks" button on GitHub repo pages, the same
 analysed report and fix prompt, and a local-folder check before you commit.
-The same engine will power the GitHub App, Action, and CLI.
+Slice 3 adds "Check my Git": GitHub App device-flow sign-in (no backend,
+no client secret), scan all selected repos including private, account
+summary ranked worst-first. **Code is ready; it switches on when the
+GitHub App is created and its public Client ID is set in `web/config.ts`**
+— until then the site honestly shows "launching soon". Setup steps:
+[docs/github-app-setup.md](docs/github-app-setup.md). Note: GitHub's
+device-flow endpoints may block browser CORS; the site detects that and
+shows a clear error, with a tiny token-exchange worker on Student Pack
+hosting as the documented fallback. The same engine will power the
+Action and CLI.
 
 Implemented:
 
@@ -99,7 +108,7 @@ Extension permissions are narrow by design: `github.com` only, plus
 `api.github.com` and `raw.githubusercontent.com` to fetch public agent
 files; `sidePanel` + `storage` (remembers which repo you clicked). No
 all-sites access, no use of your GitHub login session — so private repos
-do not scan yet; that arrives with the read-only GitHub App slice.
+do not scan in the extension; use Check my Git on the website.
 
 ## Privacy rules (non-negotiable)
 
@@ -117,7 +126,7 @@ do not scan yet; that arrives with the read-only GitHub App slice.
 1. **Slice 0 — scanner core + corpus** ✅
 2. **Slice 1 — public repo URL scan on the web + analysed report + share loop** ✅ (this repo)
 3. **Slice 2 — Chrome extension: "Check leaks" button + side panel** ✅
-4. "Check my Git": GitHub App (read-only, selected repos), all-repo reports
+4. **Slice 3 — "Check my Git": GitHub App device flow, all-repo reports** ✅ code ready, awaiting GitHub App creation + Client ID (docs/github-app-setup.md)
 5. Rotation closure checklist + re-check + signed proof receipt
 6. Lifetime access (Sitepeel-style: core free forever, criticals never
    paywalled, limited heavy features, one-time unlock — no subscription)

@@ -101,17 +101,29 @@ function encodePath(path: string): string {
   return path.split("/").map(encodeURIComponent).join("/");
 }
 
-async function githubJson(url: string, fetchFn: FetchFn, ref: RepoRef): Promise<any> {
+export interface FetchOptions {
+  /** GitHub App user token (Check my Git). Sent only to api.github.com. */
+  token?: string;
+}
+
+async function githubJson(url: string, fetchFn: FetchFn, ref: RepoRef, token?: string): Promise<any> {
   let res: Response;
   try {
-    res = await fetchFn(url, { headers: { Accept: "application/vnd.github+json" } });
+    res = await fetchFn(url, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+    });
   } catch {
     throw new ScanError("network", "Could not reach GitHub. Check your internet connection and try again.");
   }
   if (res.status === 404) {
     throw new ScanError(
       "not-found",
-      `We could not find ${ref.owner}/${ref.repo}. It may be private, renamed, or deleted. This free check works on public repos only — private repos come with Check my Git later.`,
+      token
+        ? `We could not open ${ref.owner}/${ref.repo}. The GitHub App may not have access to it — check the selected repositories in the app installation.`
+        : `We could not find ${ref.owner}/${ref.repo}. It may be private, renamed, or deleted. This free check works on public repos only — sign in with Check my Git for private repos.`,
     );
   }
   if (res.status === 403 || res.status === 429) {
@@ -130,13 +142,16 @@ export async function fetchRepoAgentFiles(
   ref: RepoRef,
   fetchFn: FetchFn = fetch,
   onProgress?: (step: string) => void,
+  options: FetchOptions = {},
 ): Promise<FetchResult> {
+  const token = options.token;
   const { owner, repo } = ref;
   onProgress?.("Finding the repo on GitHub…");
   const meta = await githubJson(
     `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
     fetchFn,
     ref,
+    token,
   );
   const branch = ref.branch ?? meta.default_branch ?? "main";
 
@@ -145,6 +160,7 @@ export async function fetchRepoAgentFiles(
     `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(branch)}?recursive=1`,
     fetchFn,
     ref,
+    token,
   );
   const tree: TreeEntry[] = Array.isArray(treeData.tree) ? treeData.tree : [];
   const { selected, skippedLarge } = selectTargetFiles(tree);
@@ -157,10 +173,24 @@ export async function fetchRepoAgentFiles(
 
   const files: ScanFile[] = [];
   for (const entry of selected) {
-    const url = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodePath(branch)}/${encodePath(entry.path)}`;
+    // Public: raw host. Signed-in (private included): Contents API with the
+    // token, which never goes to the raw host.
+    const url = token
+      ? `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodePath(entry.path)}?ref=${encodeURIComponent(branch)}`
+      : `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodePath(branch)}/${encodePath(entry.path)}`;
     let res: Response;
     try {
-      res = await fetchFn(url);
+      res = await fetchFn(
+        url,
+        token
+          ? {
+              headers: {
+                Accept: "application/vnd.github.raw+json",
+                Authorization: `Bearer ${token}`,
+              },
+            }
+          : undefined,
+      );
     } catch {
       throw new ScanError("network", "Could not download repo files from GitHub. Check your connection and try again.");
     }

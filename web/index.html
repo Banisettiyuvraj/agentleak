@@ -13,6 +13,7 @@
   <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#check-my-git">Check my Git</a>
     <a href="#extension">Extension</a>
     <a href="#privacy">Privacy</a>
     <a href="#pricing">Pricing</a>
@@ -35,7 +36,7 @@
       </div>
       <p id="scan-hint" class="hint">No sign-in. Try our own repo:
         <button type="button" class="linklike" id="try-own">jarvuuy-max/agentleak</button>
-        · Public repos only for now — private “Check my Git” is coming.</p>
+        · Public repos here, or <a href="#check-my-git">Check my Git</a> for all your repos including private.</p>
       <p id="scan-error" class="error" role="alert" hidden></p>
       <p id="scan-progress" class="progress" aria-live="polite" hidden></p>
     </form>
@@ -49,6 +50,18 @@
   </section>
 
   <section id="report" class="report" aria-live="polite" hidden></section>
+
+
+  <section id="check-my-git" class="section" aria-labelledby="cmg-heading">
+    <h2 id="cmg-heading">Check my Git <span class="badge-soon" id="cmg-badge">all your repos, private included</span></h2>
+    <p>Sign in with GitHub and scan every repo you choose — public and private — in one go. You get one summary ranked worst-first, then a full analysed report per repo.</p>
+    <ul class="cards">
+      <li><strong>Read-only.</strong> The GitHub App asks only for Contents (read) on repositories <em>you select</em>. It cannot write code, open issues, or change settings.</li>
+      <li><strong>Token stays in your tab.</strong> Sign-in uses GitHub's device flow. The token is kept in session storage, sent only to api.github.com, and cleared when you sign out or close the tab. We have no server to send it to.</li>
+      <li><strong>Revoke anytime.</strong> Remove the app or change selected repos in your <a href="https://github.com/settings/installations" target="_blank" rel="noopener">GitHub installation settings</a>.</li>
+    </ul>
+    <div id="cmg-body" class="cmg" aria-live="polite"></div>
+  </section>
 
   <section id="how" class="section">
     <h2>How it works</h2>
@@ -112,7 +125,7 @@
   <section id="extension" class="section" aria-labelledby="extension-heading">
     <h2 id="extension-heading">Chrome extension <span class="badge-soon">coming to the Chrome Web Store</span></h2>
     <p>One click on any GitHub repo page: a “Check leaks” button opens a side panel with the analysed report and fix prompt — plus a local-folder check before you commit. Same scanner engine as this site, running locally in your browser.</p>
-    <p><strong>Permissions, plainly:</strong> github.com only, plus GitHub's public API and file hosts to fetch public agent files. No all-sites access, no reading your login session, no secret storage. Public repos only for now — private “Check my Git” sign-in is a later slice.</p>
+    <p><strong>Permissions, plainly:</strong> github.com only, plus GitHub's public API and file hosts to fetch public agent files. No all-sites access, no reading your login session, no secret storage. Public repos only for now — private repos need <a href="#check-my-git">Check my Git</a> sign-in.</p>
     <p>Until the store listing is live, load it unpacked from the open-source repo:</p>
     <ol>
       <li>Clone <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a>, run <code>npm install &amp;&amp; npm run build:extension</code></li>
