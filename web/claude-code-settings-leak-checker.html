@@ -3,25 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code settings.local.json leak checker — AgentLeak</title>
-<meta name="description" content="Check if your .claude/settings.local.json leaked a password or API key to GitHub. Free, scan runs in your browser, secrets never stored.">
+<title>Claude Code Secret Leak Checker — settings.local.json | AgentLeak</title>
+<meta name="description" content="Did Claude Code leak a password into .claude/settings.local.json? Free checker for approved commands, API keys and allow-all rules. Scan runs in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://jarvuuy-max.github.io/agentleak/claude-code-settings-leak-checker.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Claude Code settings.local.json leak checker — AgentLeak">
-<meta property="og:description" content="Check if your .claude/settings.local.json leaked a password or API key to GitHub. Free, scan runs in your browser, secrets never stored.">
+<meta property="og:site_name" content="AgentLeak">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Claude Code Secret Leak Checker — settings.local.json | AgentLeak">
+<meta property="og:description" content="Did Claude Code leak a password into .claude/settings.local.json? Free checker for approved commands, API keys and allow-all rules. Scan runs in your browser.">
 <meta property="og:url" content="https://jarvuuy-max.github.io/agentleak/claude-code-settings-leak-checker.html">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://jarvuuy-max.github.io/agentleak/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgentLeak — check your Git for secrets your AI coding agent leaked">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code Secret Leak Checker — settings.local.json | AgentLeak">
+<meta name="twitter:description" content="Did Claude Code leak a password into .claude/settings.local.json? Free checker for approved commands, API keys and allow-all rules. Scan runs in your browser.">
+<meta name="twitter:image" content="https://jarvuuy-max.github.io/agentleak/og-image.png">
+<meta name="twitter:image:alt" content="AgentLeak — check your Git for secrets your AI coding agent leaked">
+<link rel="icon" href="favicon.svg?v=20261226-logo" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261226-logo">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Claude Code Secret Leak Checker — settings.local.json",
+   "url": "https://jarvuuy-max.github.io/agentleak/claude-code-settings-leak-checker.html",
+   "description": "Did Claude Code leak a password into .claude/settings.local.json? Free checker for approved commands, API keys and allow-all rules. Scan runs in your browser.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Web browser",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "AI coding agent config secret scanning",
+    "Simple-English analysed report per repo",
+    "Fix prompt for your AI CLI",
+    "Closure checklist and proof receipt",
+    "Deep git history and fork scan"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AgentLeak",
+     "item": "https://jarvuuy-max.github.io/agentleak/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Claude Code Secret Leak Checker — settings.local.json",
+     "item": "https://jarvuuy-max.github.io/agentleak/claude-code-settings-leak-checker.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Should .claude/settings.local.json be committed to Git?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a local file that can contain approved commands with passwords inside them. Add .claude/settings.local.json to .gitignore, and if it was ever committed, rotate any secret it contained — history and forks keep copies."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does this Claude Code leak checker look for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Passwords inside approved shell commands, provider API keys in env blocks and instruction files, allow-all Bash permissions, risky hooks, and local-only files tracked in git."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I found a leaked secret. What do I do first?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rotate or revoke it in the provider dashboard first, then remove it from the repo, clean history if needed, and re-check. Deleting the file alone does not close the leak."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <meta name="theme-color" content="#FAF6EE">
 <script>(function(){try{var t=localStorage.getItem("agentleak-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#121016":"#FAF6EE";}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <link rel="stylesheet" href="styles.css?v=20261226-dark">
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
-  <nav aria-label="Main"><a href="./#how">How it works</a><a href="./#check-my-git">Check my Git</a><a href="./#pricing">Pricing</a>
-  <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-theme-label>Dark</span></button>
-    <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  <a class="brand" href="./" aria-label="AgentLeak home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#FF5A3C"/><circle cx="32" cy="32" r="15" fill="none" stroke="#FAF6EE" stroke-width="7"/><circle cx="32" cy="32" r="5.5" fill="#14181D"/></svg> AgentLeak</a>
+  <nav aria-label="Main">
+    <a href="#tools">Tools</a>
+    <a href="#how">How it works</a>
+    <a href="#check-my-git">Check my Git</a>
+    <a href="#extension">Extension</a>
+    <a href="#pricing">Pricing</a>
+    <a href="about.html">About</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-theme-label>Dark</span></button>
+    <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
 </header>
 <main>
   <section class="hero">
@@ -41,28 +134,94 @@
     </ul>
   </section>
   <section class="section">
-    <h2>What we check</h2>
+    <h2>What this Claude Code secret leak checker checks</h2>
+    <p>Claude Code remembers commands you approve with “don't ask again” by writing the exact command into <code>.claude/settings.local.json</code> as an allow-rule. That is convenient — until the approved command was a database login, a <code>curl</code> call with credentials, or an export of an API key. The secret is then saved in plain text inside your project folder, and one <code>git add .</code> later it is on GitHub, where automated scrapers find leaked keys within minutes. Security researchers have found over a thousand public copies of this file containing real secrets, and general-purpose scanners missed many of them because a human password inside a shell command does not look like a standard API key format.</p>
     <ul>
-      <li>Approved commands with passwords inside (<code>mysql -p…</code>, <code>PGPASSWORD=…</code>, <code>curl -u user:pass</code>)</li>
-      <li>Provider keys in env blocks and instruction files (Stripe, AWS, Supabase, OpenAI, Anthropic…)</li>
-      <li>Allow-all Bash permissions and risky hooks</li>
-      <li>Local-only files tracked in git, missing .gitignore protection</li>
+      <li>Approved shell commands with passwords inside them, such as <code>mysql -p…</code>, <code>PGPASSWORD=…</code> or <code>curl -u user:pass</code></li>
+      <li>Provider API keys in env blocks and instruction files such as <code>CLAUDE.md</code> (Stripe, AWS, Supabase, OpenAI, Anthropic and more)</li>
+      <li>Allow-all Bash permissions that let the agent run anything without asking, and risky hooks</li>
+      <li>Local-only files tracked in git and missing <code>.gitignore</code> protection for agent config</li>
     </ul>
-    <p>Every report explains findings in simple English — what happened, how bad, do this now — and gives a ready fix prompt for your AI CLI, a rotation checklist, and a proof receipt after re-check. Remember: <strong>rotate a leaked secret first</strong>; deleting the file does not close the leak.</p>
-    <p class="muted">Scope: AI-agent files in the current branch for the basic scan; deep scan adds git history and forks. A clean result is not a guarantee of safety.</p>
+    <p>Every report explains findings in simple English — what happened, how bad, do this now — and gives a ready fix prompt for your AI CLI, a rotation checklist, and a proof receipt after re-check. Findings are always redacted, critical findings are never paywalled, and the scan runs entirely in your browser: agent files come from GitHub to your device and secret values are never stored or sent to us. For private repositories, use <a href="./#check-my-git">Check my Git</a> with the read-only GitHub App.</p>
+    <p class="muted">Scope: AI-agent files in the current branch for the basic scan; the deep scan adds git history and forks. A clean result means no leaks were found in the files checked — it is not a guarantee of safety, and it complements general scanners such as Gitleaks and GitHub secret scanning rather than replacing them.</p>
+  </section>
+  <section class="section">
+    <h2>Common leak examples (redacted)</h2>
+    <ul>
+      <li><strong>Database password in an approved command.</strong> <code>"Bash(PGPASSWORD=&lt;redacted&gt; psql -h db.example.com)"</code> — the password is part of the allow-rule, so it is committed with the file.</li>
+      <li><strong>API key pasted into an env block.</strong> <code>"env": { "STRIPE_SECRET_KEY": "sk_live_&lt;redacted&gt;" }</code> — anyone with the repo can charge cards with this key.</li>
+      <li><strong>Allow-all permission.</strong> <code>"Bash(*)"</code> — not a secret, but it removes the approval step that protects you from a bad command.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>How to fix a leaked secret</h2>
+    <ol>
+      <li><strong>Rotate or revoke the secret first</strong> in the provider's dashboard. Deleting the file does not close the leak: git history and forks keep copies, and scrapers may already have it.</li>
+      <li>Remove the secret from <code>.claude/settings.local.json</code> and any instruction files; move real values into a gitignored <code>.env</code>.</li>
+      <li>Add <code>.claude/settings.local.json</code> to <code>.gitignore</code> so it is never committed again, and tighten allow-all permissions.</li>
+      <li>If the secret reached a public repo, clean git history if you can — but treat rotation as the real fix.</li>
+      <li>Re-check the repo here to confirm the finding is closed and keep the proof receipt. The report also gives you a ready fix prompt to hand to Claude Code itself.</li>
+    </ol>
+  </section>
+  <section class="section">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>Should .claude/settings.local.json be committed to Git?</summary><p>No. It is a local file that can contain approved commands with passwords inside them. Add .claude/settings.local.json to .gitignore, and if it was ever committed, rotate any secret it contained — history and forks keep copies.</p></details>
+      <details><summary>What does this Claude Code leak checker look for?</summary><p>Passwords inside approved shell commands, provider API keys in env blocks and instruction files, allow-all Bash permissions, risky hooks, and local-only files tracked in git.</p></details>
+      <details><summary>I found a leaked secret. What do I do first?</summary><p>Rotate or revoke it in the provider dashboard first, then remove it from the repo, clean history if needed, and re-check. Deleting the file alone does not close the leak.</p></details>
+    </div>
   </section>
   <section class="section">
     <h2>More free checkers</h2>
     <ul>
       <li><a href="cursor-mcp-secret-checker.html">Cursor mcp.json secret checker</a></li>
       <li><a href="mcp-config-secret-scanner.html">MCP config secret scanner</a></li>
+      <li><a href="./">AgentLeak home — scan any public GitHub repo</a></li>
     </ul>
   </section>
 </main>
 <footer>
-  <p>AgentLeak — Discover → Close → Prove. Open source (MIT) ·
-    <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a></p>
-  <p><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a></p>
+  <div class="footer-grid">
+    <div class="footer-col footer-about">
+      <p class="footer-brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#FF5A3C"/><circle cx="32" cy="32" r="15" fill="none" stroke="#FAF6EE" stroke-width="7"/><circle cx="32" cy="32" r="5.5" fill="#14181D"/></svg> AgentLeak</p>
+      <p>Discover → Close → Prove. Check your Git for secrets your AI coding agent leaked — free, in your browser, criticals never paywalled.</p>
+      <p class="muted">Open source (MIT). Never paste a real secret into an issue, report or chat. Rotate first.</p>
+    </div>
+    <nav class="footer-col" aria-label="Product">
+      <h2 class="footer-h">Product</h2>
+      <ul>
+        <li><a href="./">Public repo scan</a></li>
+        <li><a href="#check-my-git">Check my Git</a></li>
+        <li><a href="#extension">Chrome extension</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Free checkers">
+      <h2 class="footer-h">Free checkers</h2>
+      <ul>
+        <li><a href="claude-code-settings-leak-checker.html">Claude Code settings leak checker</a></li>
+        <li><a href="cursor-mcp-secret-checker.html">Cursor mcp.json secret checker</a></li>
+        <li><a href="mcp-config-secret-scanner.html">MCP config secret scanner</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Company and legal">
+      <h2 class="footer-h">Company</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact &amp; support</a></li>
+        <li><a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/jarvuuy-max/agentleak/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <h2 class="footer-h">Legal</h2>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="refund.html">Refund policy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer-bottom muted">© 2026 AgentLeak · A clean scan is not a guarantee of safety — scope and limits are stated in every report.</p>
 </footer>
 <script src="theme.js?v=20261226-dark" defer></script>
 </body>

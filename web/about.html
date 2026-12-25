@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About AgentLeak — Why We Scan AI Agent Config Files</title>
+<meta name="description" content="About AgentLeak: an open-source secret scanner built for AI coding agent config files — why it exists, how it works, and the principles behind it.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://jarvuuy-max.github.io/agentleak/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgentLeak">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="About AgentLeak — Why We Scan AI Agent Config Files">
+<meta property="og:description" content="About AgentLeak: an open-source secret scanner built for AI coding agent config files — why it exists, how it works, and the principles behind it.">
+<meta property="og:url" content="https://jarvuuy-max.github.io/agentleak/about.html">
+<meta property="og:image" content="https://jarvuuy-max.github.io/agentleak/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AgentLeak — check your Git for secrets your AI coding agent leaked">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About AgentLeak — Why We Scan AI Agent Config Files">
+<meta name="twitter:description" content="About AgentLeak: an open-source secret scanner built for AI coding agent config files — why it exists, how it works, and the principles behind it.">
+<meta name="twitter:image" content="https://jarvuuy-max.github.io/agentleak/og-image.png">
+<meta name="twitter:image:alt" content="AgentLeak — check your Git for secrets your AI coding agent leaked">
+<link rel="icon" href="favicon.svg?v=20261226-logo" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261226-logo">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "name": "About AgentLeak",
+   "url": "https://jarvuuy-max.github.io/agentleak/about.html",
+   "description": "About AgentLeak: an open-source secret scanner built for AI coding agent config files — why it exists, how it works, and the principles behind it.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "AgentLeak",
+    "url": "https://jarvuuy-max.github.io/agentleak/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "AgentLeak",
+     "item": "https://jarvuuy-max.github.io/agentleak/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "About",
+     "item": "https://jarvuuy-max.github.io/agentleak/about.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<meta name="theme-color" content="#FAF6EE">
+<script>(function(){try{var t=localStorage.getItem("agentleak-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#121016":"#FAF6EE";}catch(e){document.documentElement.dataset.theme="light";}})();</script>
+<link rel="stylesheet" href="styles.css?v=20261226-dark">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="AgentLeak home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#FF5A3C"/><circle cx="32" cy="32" r="15" fill="none" stroke="#FAF6EE" stroke-width="7"/><circle cx="32" cy="32" r="5.5" fill="#14181D"/></svg> AgentLeak</a>
+  <nav aria-label="Main">
+    <a href="#tools">Tools</a>
+    <a href="#how">How it works</a>
+    <a href="#check-my-git">Check my Git</a>
+    <a href="#extension">Extension</a>
+    <a href="#pricing">Pricing</a>
+    <a href="about.html">About</a>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Switch to dark mode"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-theme-label>Dark</span></button>
+    <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">About</p>
+    <h1>Your AI agent knows your secrets. We check whether it shared them.</h1>
+    <p class="lede">AgentLeak is an open-source secret scanner built for one specific, growing surface: the config and instruction files that AI coding agents write inside your repository.</p>
+  </section>
+  <section class="section">
+    <h2>Why AgentLeak exists</h2>
+    <p>Claude Code, Cursor, Codex, Copilot and Gemini CLI save approved commands, MCP server settings and project instructions into repo files such as <code>.claude/settings.local.json</code>, <code>.mcp.json</code> and <code>CLAUDE.md</code>. If an approved command contained a database password, or an MCP config holds an API key in its env block, that secret is saved in plain text — and those files get committed to GitHub. Researchers have found over a thousand public copies of agent settings files containing real secrets, and general-purpose scanners missed many of them, especially human passwords hidden inside shell commands.</p>
+    <p>Finding the leak is only the first step, so AgentLeak is built as <strong>Discover → Close → Prove</strong>: an analysed report per repo in simple English, a ready fix prompt you can hand to your own AI CLI, a rotation checklist, a re-check, and a proof receipt you can show a client or your team.</p>
+  </section>
+  <section class="section">
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Browser-local by default.</strong> Public scans fetch only agent config files from GitHub to your device and scan them there. Secret values are never stored, logged or sent to us; findings are redacted.</li>
+      <li><strong>Read-only, always.</strong> Private repos are scanned through a read-only GitHub App on repositories you select. AgentLeak never writes to your repo — your AI applies the fix, with your approval.</li>
+      <li><strong>Critical findings are never paywalled.</strong> Knowing you leaked a live key is safety information. Core checking is free for good; depth (history/fork scans, closure proof, agency portfolio) is where Lifetime pricing applies.</li>
+      <li><strong>Honest scope.</strong> Every report states what was checked and what was not. A clean result is not a guarantee of safety, and AgentLeak complements general scanners like Gitleaks and GitHub secret scanning.</li>
+    </ul>
+  </section>
+  <section class="section">
+    <h2>Who builds it</h2>
+    <p>AgentLeak is built and maintained by an independent maker in India, in the open: the scanner engine, website, extension and GitHub Action are MIT-licensed on <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub</a>. There is no venture funding and no growth team — just a tool built because the leak surface is real and growing as more developers hand their repos to AI agents. Progress is recorded honestly in the <a href="changelog.html">changelog</a>, including what is not live yet.</p>
+    <p>Found a false positive, a missed leak pattern, or a bug? <a href="contact.html">Contact &amp; support</a> explains how to report it — never include a real secret in a report.</p>
+  </section>
+  <section class="section">
+    <h2>Start checking</h2>
+    <p><a href="./">Scan a public repo free</a>, <a href="./#check-my-git">check all your repos including private ones</a>, or try a focused checker: <a href="claude-code-settings-leak-checker.html">Claude Code settings</a>, <a href="cursor-mcp-secret-checker.html">Cursor mcp.json</a>, <a href="mcp-config-secret-scanner.html">MCP config</a>.</p>
+  </section>
+</main>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col footer-about">
+      <p class="footer-brand"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#FF5A3C"/><circle cx="32" cy="32" r="15" fill="none" stroke="#FAF6EE" stroke-width="7"/><circle cx="32" cy="32" r="5.5" fill="#14181D"/></svg> AgentLeak</p>
+      <p>Discover → Close → Prove. Check your Git for secrets your AI coding agent leaked — free, in your browser, criticals never paywalled.</p>
+      <p class="muted">Open source (MIT). Never paste a real secret into an issue, report or chat. Rotate first.</p>
+    </div>
+    <nav class="footer-col" aria-label="Product">
+      <h2 class="footer-h">Product</h2>
+      <ul>
+        <li><a href="./">Public repo scan</a></li>
+        <li><a href="#check-my-git">Check my Git</a></li>
+        <li><a href="#extension">Chrome extension</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Free checkers">
+      <h2 class="footer-h">Free checkers</h2>
+      <ul>
+        <li><a href="claude-code-settings-leak-checker.html">Claude Code settings leak checker</a></li>
+        <li><a href="cursor-mcp-secret-checker.html">Cursor mcp.json secret checker</a></li>
+        <li><a href="mcp-config-secret-scanner.html">MCP config secret scanner</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Company and legal">
+      <h2 class="footer-h">Company</h2>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact &amp; support</a></li>
+        <li><a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/jarvuuy-max/agentleak/issues" target="_blank" rel="noopener">Issues</a></li>
+      </ul>
+      <h2 class="footer-h">Legal</h2>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="refund.html">Refund policy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer-bottom muted">© 2026 AgentLeak · A clean scan is not a guarantee of safety — scope and limits are stated in every report.</p>
+</footer><script src="theme.js?v=20261226-dark" defer></script>
+</body>
+</html>

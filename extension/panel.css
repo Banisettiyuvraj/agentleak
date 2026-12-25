@@ -36,8 +36,8 @@ body { margin:0; padding:16px; background:var(--paper); color:var(--ink);
   transition:background-color .2s ease,color .2s ease; }
 @media (prefers-reduced-motion: reduce) { body { transition:none; } }
 .header-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-.brand { font-size:20px; font-weight:900; letter-spacing:-.02em; margin:0; }
-.brand .mark { color:var(--coral); }
+.brand { font-size:20px; font-weight:900; letter-spacing:-.02em; margin:0; display:flex; align-items:center; gap:8px; }
+.brand .mark { width:26px; height:26px; flex:0 0 auto; border-radius:22%; }
 .theme-toggle { background:var(--card); color:var(--ink); border:2px solid var(--border);
   border-radius:999px; padding:5px 12px; font-weight:800; font-size:12px; cursor:pointer;
   box-shadow:var(--shadow); }

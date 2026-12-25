@@ -55,8 +55,12 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--surface-dark);co
 .site-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
   padding:.7rem clamp(1rem,5vw,3rem);flex-wrap:wrap;background:var(--header-bg);
   backdrop-filter:blur(8px);border-bottom:2px solid var(--border)}
-.brand{color:var(--ink);text-decoration:none;font-weight:900;font-size:1.3rem;letter-spacing:-.02em}
-.brand-mark{color:var(--coral)}
+.brand{color:var(--ink);text-decoration:none;font-weight:900;font-size:1.3rem;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:.5rem}
+/* One logo mark everywhere: coral rounded square, cream ring, ink dot
+   (same design as favicon.svg, PNG icons, extension icons, OG image) */
+.brand-mark{width:1.55rem;height:1.55rem;flex:0 0 auto;border-radius:22%}
+.footer-brand{display:flex;align-items:center;gap:.5rem}
+.footer-brand .brand-mark{width:1.35rem;height:1.35rem}
 nav{display:flex;gap:1.15rem;flex-wrap:wrap;align-items:center}
 nav a{color:var(--ink);text-decoration:none;font-weight:600}
 nav a:hover{color:var(--coral-dark)}
@@ -272,3 +276,14 @@ select{background:var(--input-bg);color:var(--ink);border:2px solid var(--border
   *,*::before,*::after{transition:none!important;animation:none!important}
   .sample-card{transform:none}
 }
+
+/* Official-site footer columns + changelog (SEO/official pages) */
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;gap:2rem;max-width:1140px;margin:0 auto}
+.footer-col ul{list-style:none;padding:0;margin:.4rem 0 1.1rem;display:grid;gap:.45rem}
+.footer-col p{max-width:42ch}
+.footer-h{font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;color:var(--on-dark);margin:.2rem 0 .5rem}
+.footer-bottom{max-width:1140px;margin:1.6rem auto 0;border-top:1px solid var(--prompt-line);padding-top:1rem}
+.changelog-list{display:grid;gap:.9rem;padding-left:1.2rem;max-width:820px}
+.changelog-list li{color:var(--body-soft)}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}

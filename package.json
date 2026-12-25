@@ -19,7 +19,8 @@
     "test": "node --test test/*.test.ts",
     "build:extension": "node scripts/make-icons.mjs && node scripts/build-extension.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "benchmark": "node scripts/benchmark.mjs"
+    "benchmark": "node scripts/benchmark.mjs",
+    "images:web": "node scripts/make-web-images.mjs dist"
   },
   "type": "module",
   "version": "0.8.0",

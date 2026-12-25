@@ -1,4 +1,30 @@
+# AgentLeak — public pages are crawlable by search engines and AI crawlers.
+# The 404 page carries a noindex meta tag and is not listed in the sitemap.
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://jarvuuy-max.github.io/agentleak/sitemap.xml

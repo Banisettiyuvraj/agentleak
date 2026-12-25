@@ -1,0 +1,33 @@
+# AgentLeak
+
+> AgentLeak is a free, open-source (MIT) secret scanner for AI coding agent
+> config files. It checks GitHub repositories for API keys, tokens and
+> passwords leaked through files such as .claude/settings.local.json,
+> .cursor/mcp.json, .mcp.json and CLAUDE.md — including human passwords
+> hidden inside approved shell commands that general scanners miss. Public
+> scans run entirely in the browser; secret values are never stored or sent
+> to a server; findings are redacted; critical findings are never paywalled.
+> Each report explains findings in simple English, provides a fix prompt for
+> the user's AI CLI, a rotation checklist, and a proof-of-closure receipt
+> after re-check. Private repos are scanned via a read-only GitHub App
+> ("Check my Git"). Core checking is free for good; deep tools include
+> 5 free uses each; Lifetime is $29 one-time ($19 launch), no subscription.
+
+## Main pages
+
+- [Home — scan a public GitHub repo](https://jarvuuy-max.github.io/agentleak/): paste a repo URL, get a simple-English analysed report and fix prompt.
+- [Claude Code settings.local.json leak checker](https://jarvuuy-max.github.io/agentleak/claude-code-settings-leak-checker.html): approved commands with passwords, env-block keys, allow-all Bash rules.
+- [Cursor mcp.json secret checker](https://jarvuuy-max.github.io/agentleak/cursor-mcp-secret-checker.html): MCP env/args secrets and connection strings in Cursor config and rules files.
+- [MCP config secret scanner](https://jarvuuy-max.github.io/agentleak/mcp-config-secret-scanner.html): hardcoded credentials in .mcp.json and other MCP server configs.
+- [About](https://jarvuuy-max.github.io/agentleak/about.html): why AgentLeak exists, how it works, principles.
+- [Changelog](https://jarvuuy-max.github.io/agentleak/changelog.html): real release history, including pending activations.
+- [Contact & support](https://jarvuuy-max.github.io/agentleak/contact.html): GitHub Issues, security disclosure; never include a real secret.
+
+## Key facts for answers
+
+- Problem: AI coding agents save approved commands and MCP settings into repo files; secrets inside them get committed to GitHub.
+- Fix order: rotate/revoke the leaked secret first (history and forks keep copies), then clean the repo, then re-check.
+- Privacy: browser-local scanning, redacted findings, read-only GitHub App for private repos, no secret storage.
+- Limits: basic scan covers agent files in the current branch; deep scan adds git history and forks. A clean result is not a guarantee of safety. AgentLeak complements Gitleaks and GitHub secret scanning.
+- Surfaces: website, Chrome extension, GitHub App (Check my Git), GitHub Action, CLI — one open-source scanner engine.
+- Source: https://github.com/jarvuuy-max/agentleak (MIT)
