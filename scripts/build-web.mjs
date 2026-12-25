@@ -14,10 +14,10 @@ await build({
   outfile: "dist/assets/app.js",
 });
 
-await cp("web/index.html", "dist/index.html");
-await cp("web/terms.html", "dist/terms.html");
-await cp("web/privacy.html", "dist/privacy.html");
-await cp("web/refund.html", "dist/refund.html");
-await cp("web/styles.css", "dist/styles.css");
-await cp("web/favicon.svg", "dist/favicon.svg");
-console.log("Built dist/ (index.html, terms/privacy/refund.html, styles.css, favicon.svg, assets/app.js)");
+for (const f of [
+  "index.html", "terms.html", "privacy.html", "refund.html",
+  "claude-code-settings-leak-checker.html", "cursor-mcp-secret-checker.html",
+  "mcp-config-secret-scanner.html", "sitemap.xml", "robots.txt",
+  "styles.css", "favicon.svg",
+]) await cp(`web/${f}`, `dist/${f}`);
+console.log("Built dist/ (index + SEO checker pages + legal pages, sitemap/robots, styles.css, favicon.svg, assets/app.js)");

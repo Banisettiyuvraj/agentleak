@@ -14,7 +14,7 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 6 (scanner + website + extension + Check my Git + closure/proof + pricing groundwork + deep scan/watchlist/agency)
+## Status: Slice 7 (all slices 0–7 built; activations pending — see below)
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
@@ -68,7 +68,26 @@ portfolio** groups scanned/watched repos by client label, worst-first, with
 white-label HTML and redacted CSV exports (small AgentLeak credit line;
 Lifetime removal later). Deep-scan metering counts finished runs,
 display-only like the rest until accounts/entitlement launch.
-The same engine will power the Action and CLI.
+Slice 7 adds the **GitHub Action** (composite, repo root `action.yml`:
+scan on push/PR, redacted job summary, `score`/`verdict`/count outputs,
+optional fail-on-critical; usage + badge in
+[docs/action-usage.md](docs/action-usage.md)), a polished **CLI**
+(`--help/--json/--sarif/--fix-prompt/--fail-on`, exit codes 0/1/2), a
+**benchmark harness** (`npm run benchmark`; synthetic corpus, runs
+Gitleaks/TruffleHog only if installed — latest run: AgentLeak 8/8
+leaking, 0/4 false alarms, competitors not installed so no numbers
+claimed, [docs/benchmark.md](docs/benchmark.md)), SEO checker pages
+(Claude Code settings / Cursor mcp.json / MCP config) with OG meta +
+sitemap/robots, and launch assets ([docs/launch.md](docs/launch.md),
+[docs/chrome-web-store.md](docs/chrome-web-store.md)).
+
+**Pending activations (need Yuvii / external accounts):** install GitHub
+App `AgentLeakScan` on repos + live device-flow test (CORS fallback if
+needed); claim Student Pack domain + point it at Pages; choose merchant
+of record and open checkout; submit extension to Chrome Web Store;
+install Gitleaks/TruffleHog and publish real benchmark numbers; server
+monitoring backend (designed, not live). Nothing above is faked in the
+product — unconfigured features say "coming soon" plainly.
 
 Implemented:
 
@@ -111,9 +130,35 @@ npm install                       # dev tooling (esbuild) for the website
 npm test                          # corpus + web logic tests
 npm run preview                   # build website, serve http://localhost:4173
 npm run build:extension           # build dist-extension/ + agentleak-extension.zip
-node src/cli.ts /path/to/repo     # scan a folder, redacted JSON report
-node src/cli.ts /path/to/repo --fix-prompt --agent=claude-code
+npm run benchmark                 # synthetic-corpus benchmark (docs/benchmark.md)
 ```
+
+### CLI
+
+Not published to npm yet — run it from a clone (or use the GitHub Action):
+
+```bash
+node src/cli.ts /path/to/repo                    # human-readable report
+node src/cli.ts /path/to/repo --json             # redacted JSON report
+node src/cli.ts /path/to/repo --sarif            # SARIF 2.1.0 for code scanning
+node src/cli.ts /path/to/repo --fix-prompt --agent=claude-code
+node src/cli.ts --help                           # all options
+```
+
+Exit codes: `0` pass · `1` findings at/above `--fail-on` (default:
+critical) · `2` usage/scan error. Secret values are never printed.
+
+### GitHub Action
+
+```yaml
+- uses: actions/checkout@v4
+- uses: jarvuuy-max/agentleak@main
+  with:
+    fail-on-critical: "true"
+```
+
+Full workflow, outputs and clean-badge markdown:
+[docs/action-usage.md](docs/action-usage.md).
 
 ### Deploy the website (GitHub Pages)
 
@@ -122,8 +167,6 @@ node src/cli.ts /path/to/repo --fix-prompt --agent=claude-code
 Custom domain (GitHub Student Developer Pack): add the domain in
 Settings → Pages, then point DNS at GitHub Pages per GitHub's docs.
 Hosting plan stays Student Pack + GitHub Pages, **not Vercel**.
-
-Exit code is `1` when critical findings exist (CI-friendly), `0` otherwise.
 
 As a library:
 
@@ -185,7 +228,11 @@ do not scan in the extension; use Check my Git on the website.
    client-side (history/forks/timeline, watchlist alerts, client labels,
    white-label/CSV exports); weekly server monitoring designed, not live
    (docs/monitoring-backend.md)
-8. GitHub Action + CLI release, benchmark vs Gitleaks/TruffleHog
+8. **Slice 7 — GitHub Action + CLI + launch assets** ✅ composite Action
+   (`action.yml`), CLI polish (JSON/SARIF/fix-prompt), benchmark harness
+   (competitor run pending tool install), SEO checker pages, launch +
+   Chrome Web Store drafts. Marketplace listing, store submission,
+   domain claim and checkout remain activation steps (see Status).
 
 **Hosting plan:** domain and hosting through the GitHub Student Developer
 Pack (free 1-year domain, student cloud credit), portable Docker/standalone

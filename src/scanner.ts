@@ -104,9 +104,12 @@ function redact(value: string): string {
 
 const PLACEHOLDER =
   /(your[-_ ]|example|placeholder|changeme|change-me|xxxx|dummy|sample|test[-_]?key|insert[-_]|replace[-_]|<[^>]+>|\$\{[^}]+\}|\{\{[^}]+\}\}|process\.env|os\.environ|getenv|env\[|null|undefined|none|true|false|redacted|\*\*\*)/i;
+// Shell/env references ($VAR, $(cmd), %VAR%) are not leaked values.
+const ENV_REFERENCE = /^(\$[A-Za-z_({]|%[A-Za-z_][A-Za-z0-9_]*%)/;
 
 function isPlaceholder(value: string): boolean {
   if (!value || value.length < 6) return true;
+  if (ENV_REFERENCE.test(value)) return true;
   if (PLACEHOLDER.test(value)) return true;
   if (/^(.)\1+$/.test(value)) return true; // aaaaaaaa
   if (/^(abc|123|password|secret|token|letmein|admin)/i.test(value) && value.length < 12) return true;

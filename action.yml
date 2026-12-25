@@ -1,0 +1,59 @@
+name: "AgentLeak — AI agent leak check"
+description: "Scan AI coding-agent files (Claude Code, Cursor, MCP configs) for leaked secrets. Redacted report, job summary, optional fail on critical."
+author: "jarvuuy-max"
+branding:
+  icon: "eye"
+  color: "red"
+
+inputs:
+  path:
+    description: "Folder to scan, relative to the checked-out workspace."
+    required: false
+    default: "."
+  fail-on-critical:
+    description: "Fail the job when critical findings exist (true/false)."
+    required: false
+    default: "true"
+  node-version:
+    description: "Node.js version used to run the scanner (needs >= 22.6)."
+    required: false
+    default: "22"
+
+outputs:
+  score:
+    description: "Risk score 0-100 (100 = clean)."
+    value: ${{ steps.scan.outputs.score }}
+  verdict:
+    description: "Critical, Warning, or Clean."
+    value: ${{ steps.scan.outputs.verdict }}
+  critical-count:
+    description: "Number of critical findings."
+    value: ${{ steps.scan.outputs.critical-count }}
+  warning-count:
+    description: "Number of warning findings."
+    value: ${{ steps.scan.outputs.warning-count }}
+  files-scanned:
+    description: "Number of AI-agent files scanned."
+    value: ${{ steps.scan.outputs.files-scanned }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+    - name: Scan agent files with AgentLeak
+      id: scan
+      shell: bash
+      env:
+        AGENTLEAK_PATH: ${{ inputs.path }}
+      run: |
+        node "${{ github.action_path }}/src/cli.ts" "$AGENTLEAK_PATH" \
+          --fail-on=never --summary --github-output
+    - name: Fail on critical findings
+      if: ${{ inputs.fail-on-critical == 'true' && steps.scan.outputs.critical-count != '0' }}
+      shell: bash
+      run: |
+        echo "::error::AgentLeak found ${{ steps.scan.outputs.critical-count }} critical leak(s). See the job summary. Rotate the leaked secrets first — deleting files is not enough."
+        exit 1
