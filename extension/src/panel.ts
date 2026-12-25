@@ -183,19 +183,61 @@ $<HTMLInputElement>("folder-input").addEventListener("change", async (ev) => {
   void ev;
 });
 
-// Pick up the repo from the "Check leaks" button click, if any.
+// Theme: follow OS by default, toggle persists in chrome.storage.local.
+type Theme = "light" | "dark";
+const themeToggle = $<HTMLButtonElement>("theme-toggle");
+function applyTheme(theme: Theme): void {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === "dark";
+  themeToggle.textContent = dark ? "☀ Light" : "☾ Dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+}
+async function initTheme(): Promise<void> {
+  let stored: string | undefined;
+  try { stored = (await chrome.storage.local.get(["agentleakTheme"]))?.agentleakTheme; } catch { /* ignore */ }
+  const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+  applyTheme(stored === "dark" || stored === "light" ? stored : prefersDark ? "dark" : "light");
+}
+themeToggle.addEventListener("click", () => {
+  const next: Theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { void chrome.storage.local.set({ agentleakTheme: next }); } catch { /* ignore */ }
+});
+void initTheme();
+
+// Auto-detected repo: content script reports on load + SPA navigation via
+// background -> session storage. Update input on open and on navigation,
+// but never overwrite something the user typed themselves.
+let detectedLabel = "";
+let userEdited = false;
+input.addEventListener("input", () => { userEdited = input.value !== detectedLabel; });
+
 async function loadDetected(): Promise<void> {
   try {
     const store = chrome.storage.session ?? chrome.storage.local;
     const data = await store.get(["agentleakRepo"]);
     const repo = data?.agentleakRepo;
     if (repo?.owner && repo?.repo) {
-      input.value = `${repo.owner}/${repo.repo}`;
-      detected.textContent = `Detected from your GitHub tab: ${repo.owner}/${repo.repo}. Press Check leaks.`;
+      const label = `${repo.owner}/${repo.repo}`;
+      if (!userEdited || input.value === detectedLabel || !input.value) {
+        input.value = label;
+        userEdited = false;
+      }
+      detectedLabel = label;
+      detected.textContent = `Detected from your GitHub tab: ${label}. Press Check leaks.`;
+    } else {
+      if (detectedLabel && input.value === detectedLabel) input.value = "";
+      detectedLabel = "";
+      detected.textContent = "Open a GitHub repo page, or type one below.";
     }
   } catch { /* panel opened outside extension context */ }
 }
 void loadDetected();
 try {
-  chrome.storage.onChanged.addListener(() => void loadDetected());
+  chrome.storage.onChanged.addListener((changes: any, area: string) => {
+    if ((area === "session" || area === "local") && "agentleakRepo" in changes) {
+      void loadDetected();
+    }
+  });
 } catch { /* ignore */ }

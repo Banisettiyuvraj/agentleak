@@ -204,12 +204,14 @@ Then in Chrome/Brave/Edge: open `chrome://extensions`
 (`brave://extensions` / `edge://extensions`), enable **Developer mode**,
 click **Load unpacked**, and select the `dist-extension/` folder. Pin
 AgentLeak, open any public GitHub repo, and click **◉ Check leaks**
-(or the toolbar icon to open the side panel). The side panel also scans a
+(or the toolbar icon — the panel auto-detects the repo from your GitHub
+tab and follows SPA navigation; leaving repo pages clears it). Panel
+matches the website theme (light/dark toggle, follows OS by default). The side panel also scans a
 local project folder before you commit (folder only, no zip yet).
 
 Extension permissions are narrow by design: `github.com` only, plus
 `api.github.com` and `raw.githubusercontent.com` to fetch public agent
-files; `sidePanel` + `storage` (remembers which repo you clicked). No
+files; `sidePanel` + `storage` (remembers detected repo + theme). No
 all-sites access, no use of your GitHub login session — so private repos
 do not scan in the extension; use Check my Git on the website.
 

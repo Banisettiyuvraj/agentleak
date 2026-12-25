@@ -8,8 +8,11 @@
 </head>
 <body>
 <header>
-  <p class="brand"><span aria-hidden="true">◉</span> AgentLeak</p>
-  <p class="muted small">Check your Git for secrets your AI agent leaked. Scan runs locally in this panel; secrets are never stored or sent to us.</p>
+  <div class="header-row">
+    <p class="brand"><span class="mark" aria-hidden="true">◉</span> AgentLeak</p>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">☾ Dark</button>
+  </div>
+  <p class="muted small">Check your Git for secrets your AI agent leaked. Scan runs locally in this panel; secrets are never stored or sent to us. <span class="pill pill-free">Free</span></p>
 </header>
 
 <section aria-labelledby="repo-heading">
@@ -21,7 +24,7 @@
       <input id="repo-input" type="text" autocomplete="off" spellcheck="false" placeholder="owner/repo">
       <button id="scan-button" type="submit">Check leaks</button>
     </div>
-    <p class="muted small">Public repos only for now. Private repos need “Check my Git” sign-in, coming in a later slice — this extension does not use your GitHub login session.</p>
+    <p class="muted small">Public repos in this panel. For private repos, use <a href="https://jarvuuy-max.github.io/agentleak/#check-my-git" target="_blank" rel="noopener">Check my Git</a> on the website — sign in with the AgentLeakScan GitHub App (read-only, repos you select). This extension does not use your GitHub login session.</p>
     <p id="scan-error" class="error" role="alert" hidden></p>
     <p id="scan-progress" class="muted" aria-live="polite" hidden></p>
   </form>
