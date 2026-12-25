@@ -15,7 +15,7 @@ Thanks for helping make AI-agent leaks easier to find and close.
 ## Setup
 
 ```bash
-git clone https://github.com/jarvuuy-max/agentleak.git
+git clone https://github.com/Banisettiyuvraj/agentleak.git
 cd agentleak
 npm install
 npm test

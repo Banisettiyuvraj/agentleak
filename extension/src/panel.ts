@@ -9,7 +9,7 @@ import { fetchRepoAgentFiles, parseRepoInput, ScanError, MAX_FILES, MAX_FILE_BYT
 
 declare const chrome: any;
 
-const SITE = "https://jarvuuy-max.github.io/agentleak/";
+const SITE = "https://banisettiyuvraj.github.io/agentleak/";
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const input = $<HTMLInputElement>("repo-input");
 const detected = $("detected");
@@ -43,7 +43,7 @@ function shareLinks(report: ScanReport): string {
     <a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${enc(SITE)}">LinkedIn</a>
     <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(SITE)}&text=${enc(text)}">Telegram</a>
     <button type="button" class="secondary" id="copy-share">Copy link</button>
-    <a class="btn" target="_blank" rel="noopener" href="https://github.com/jarvuuy-max/agentleak">★ Star on GitHub</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://github.com/Banisettiyuvraj/agentleak">★ Star on GitHub</a>
   </div><p class="muted small" id="share-note" aria-live="polite"></p>`;
 }
 

@@ -1,6 +1,6 @@
 # Privacy practices tab — exact answers (AgentLeak v0.4.0)
 
-Privacy policy URL: https://jarvuuy-max.github.io/agentleak/privacy.html
+Privacy policy URL: https://banisettiyuvraj.github.io/agentleak/privacy.html
 
 ## Single purpose
 

@@ -162,7 +162,7 @@ export function toSarif(report: ScanReport): object {
     $schema: "https://json.schemastore.org/sarif-2.1.0.json",
     version: "2.1.0",
     runs: [{
-      tool: { driver: { name: "AgentLeak", version: CLI_VERSION, informationUri: "https://github.com/jarvuuy-max/agentleak", rules } },
+      tool: { driver: { name: "AgentLeak", version: CLI_VERSION, informationUri: "https://github.com/Banisettiyuvraj/agentleak", rules } },
       results: report.findings.map((f) => ({
         ruleId: f.ruleId,
         level: f.severity === "critical" ? "error" : f.severity === "warning" ? "warning" : "note",

@@ -1,6 +1,6 @@
 # SEO setup — AgentLeak
 
-Site: https://jarvuuy-max.github.io/agentleak/ (GitHub Pages, static).
+Site: https://banisettiyuvraj.github.io/agentleak/ (GitHub Pages, static).
 On-page SEO is implemented in the repo (unique titles/descriptions ≤160
 chars, canonicals, OG/Twitter cards with `og-image.png`, JSON-LD
 SoftwareApplication/WebSite/FAQPage/BreadcrumbList, sitemap with lastmod,
@@ -16,7 +16,7 @@ submit the sitemap, then earn links/content. Steps below.
 
 1. Go to https://search.google.com/search-console and sign in with the
    Google account that should own the property.
-2. Add property → **URL prefix** → `https://jarvuuy-max.github.io/agentleak/`
+2. Add property → **URL prefix** → `https://banisettiyuvraj.github.io/agentleak/`
    (Domain property needs DNS control, which a github.io subdomain does not
    give you; URL-prefix is the right choice until a custom domain lands).
 3. Verify ownership. Two methods work on GitHub Pages:
@@ -45,7 +45,7 @@ Console's Change of Address tool.
 2. **Import from Google Search Console** (fastest — reuses verification), or
    add the URL-prefix site manually and verify with the XML file / meta tag
    method the same way as above.
-3. Submit `https://jarvuuy-max.github.io/agentleak/sitemap.xml`.
+3. Submit `https://banisettiyuvraj.github.io/agentleak/sitemap.xml`.
 4. Use URL Submission for the home + checker pages (small daily quota).
 
 ## 3. AI search (ChatGPT, Perplexity, Claude, Gemini)

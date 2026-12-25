@@ -5,8 +5,8 @@ import { parseRepoInput, selectTargetFiles, fetchRepoAgentFiles, ScanError } fro
 import { scanFiles } from "../src/scanner.ts";
 
 test("parseRepoInput accepts owner/repo and URLs", () => {
-  assert.deepEqual(parseRepoInput("jarvuuy-max/agentleak"), { owner: "jarvuuy-max", repo: "agentleak", branch: undefined });
-  assert.deepEqual(parseRepoInput("https://github.com/jarvuuy-max/agentleak"), { owner: "jarvuuy-max", repo: "agentleak", branch: undefined });
+  assert.deepEqual(parseRepoInput("Banisettiyuvraj/agentleak"), { owner: "Banisettiyuvraj", repo: "agentleak", branch: undefined });
+  assert.deepEqual(parseRepoInput("https://github.com/Banisettiyuvraj/agentleak"), { owner: "Banisettiyuvraj", repo: "agentleak", branch: undefined });
   assert.deepEqual(parseRepoInput("https://github.com/a/b.git"), { owner: "a", repo: "b", branch: undefined });
   assert.deepEqual(parseRepoInput("github.com/a/b/tree/dev"), { owner: "a", repo: "b", branch: "dev" });
 });

@@ -5,8 +5,8 @@ counts. Numbers allowed: Apiiro's published research (cited), our
 synthetic benchmark (labelled synthetic), prices from the pricing page.
 Update links if the Student Pack custom domain replaces GitHub Pages.
 
-Site: https://jarvuuy-max.github.io/agentleak/
-Repo: https://github.com/jarvuuy-max/agentleak
+Site: https://banisettiyuvraj.github.io/agentleak/
+Repo: https://github.com/Banisettiyuvraj/agentleak
 
 ---
 
@@ -69,8 +69,8 @@ Gitleaks/TruffleHog weren't installed in the benchmark environment, so
 we publish no competitor numbers yet — the harness is in the repo
 (`scripts/benchmark.mjs`) and anyone can run the comparison.
 
-Try it: https://jarvuuy-max.github.io/agentleak/ · Code:
-https://github.com/jarvuuy-max/agentleak
+Try it: https://banisettiyuvraj.github.io/agentleak/ · Code:
+https://github.com/Banisettiyuvraj/agentleak
 
 ---
 
@@ -86,7 +86,7 @@ prompt for your AI CLI → rotate → re-check → proof receipt. Scan runs
 in your browser; secrets never stored.
 4. Free core, criticals never paywalled, open-source scanner + GitHub
 Action. Check your Git before someone else does:
-https://jarvuuy-max.github.io/agentleak/
+https://banisettiyuvraj.github.io/agentleak/
 
 ---
 
@@ -102,7 +102,7 @@ agent files specifically, explains findings in simple English, gives a
 fix prompt for your AI CLI, and tracks closure with a proof receipt.
 Browser-local scan, MIT scanner core, GitHub Action + extension.
 Feedback welcome — especially false positives (synthetic examples only,
-never real secrets). Link: https://jarvuuy-max.github.io/agentleak/
+never real secrets). Link: https://banisettiyuvraj.github.io/agentleak/
 
 ---
 

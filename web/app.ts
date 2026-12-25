@@ -424,7 +424,7 @@ function renderReport(report: ScanReport, fetched: FetchResult, options: RenderO
         <span class="copied" id="share-note" aria-live="polite"></span>
       </div>
       <p class="muted">Share text carries score/verdict only — never finding details.
-      If AgentLeak helped, <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">rate us with a GitHub star ★</a> — it builds trust for the next user.</p>
+      If AgentLeak helped, <a href="https://github.com/Banisettiyuvraj/agentleak" target="_blank" rel="noopener">rate us with a GitHub star ★</a> — it builds trust for the next user.</p>
     </div>`;
 
   reportBox.hidden = false;
@@ -673,7 +673,7 @@ form.addEventListener("submit", (e) => {
 });
 
 $("try-own").addEventListener("click", () => {
-  input.value = "jarvuuy-max/agentleak";
+  input.value = "Banisettiyuvraj/agentleak";
   void runScan(input.value);
 });
 
@@ -730,7 +730,7 @@ function renderCmgUnconfigured(): void {
     Until then, the public-repo check above works now — no sign-in needed.</p>
     <div class="row">
       <a class="btn" href="#scan-form">Check a public repo</a>
-      <a class="btn secondary" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">Star on GitHub to follow launch ★</a>
+      <a class="btn secondary" href="https://github.com/Banisettiyuvraj/agentleak" target="_blank" rel="noopener">Star on GitHub to follow launch ★</a>
     </div>`);
 }
 

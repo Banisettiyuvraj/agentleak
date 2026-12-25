@@ -27,4 +27,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://jarvuuy-max.github.io/agentleak/sitemap.xml
+Sitemap: https://banisettiyuvraj.github.io/agentleak/sitemap.xml

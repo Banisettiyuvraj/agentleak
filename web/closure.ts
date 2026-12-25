@@ -501,7 +501,7 @@ function escHtml(s: string): string {
 }
 
 export function receiptShareText(receipt: ProofReceipt): string {
-  return `AgentLeak proof receipt for ${receipt.repo}: critical agent-file leaks closed, re-check score ${receipt.scoreAfter}/100 (${receipt.verdictAfter}) on ${receipt.recheckedAt.slice(0, 10)}. Scope-limited basic scan; hash ${receipt.reportHash?.slice(0, 12) ?? "pending"}… Check your Git: https://jarvuuy-max.github.io/agentleak/`;
+  return `AgentLeak proof receipt for ${receipt.repo}: critical agent-file leaks closed, re-check score ${receipt.scoreAfter}/100 (${receipt.verdictAfter}) on ${receipt.recheckedAt.slice(0, 10)}. Scope-limited basic scan; hash ${receipt.reportHash?.slice(0, 12) ?? "pending"}… Check your Git: https://banisettiyuvraj.github.io/agentleak/`;
 }
 
 export function receiptHtml(receipt: ProofReceipt): string {

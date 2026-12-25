@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jarvuuy-max/agentleak@main
+      - uses: Banisettiyuvraj/agentleak@main
         with:
           fail-on-critical: "true"   # set "false" to warn only
           # path: "."                # folder to scan, if not repo root
@@ -41,7 +41,7 @@ jobs:
 `warning-count`, `files-scanned`. Example:
 
 ```yaml
-      - uses: jarvuuy-max/agentleak@main
+      - uses: Banisettiyuvraj/agentleak@main
         id: leak
         with:
           fail-on-critical: "false"
@@ -55,7 +55,7 @@ Every run also writes a redacted markdown report to the job summary.
 After a clean scan, add this to your README (links to the free checker):
 
 ```markdown
-[![Checked with AgentLeak](https://img.shields.io/badge/AgentLeak-checked_clean-brightgreen)](https://jarvuuy-max.github.io/agentleak/)
+[![Checked with AgentLeak](https://img.shields.io/badge/AgentLeak-checked_clean-brightgreen)](https://banisettiyuvraj.github.io/agentleak/)
 ```
 
 Only add it if your latest scan is actually clean — the badge is a claim,

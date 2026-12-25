@@ -51,7 +51,7 @@ export function parseRepoInput(input: string): RepoRef {
 
   const parts = path.split("/").filter(Boolean);
   if (parts.length < 2) {
-    throw new ScanError("invalid-url", "We need owner and repo, like jarvuuy-max/agentleak.");
+    throw new ScanError("invalid-url", "We need owner and repo, like Banisettiyuvraj/agentleak.");
   }
   const owner = decodeURIComponent(parts[0]);
   const repo = decodeURIComponent(parts[1]).replace(/\.git$/i, "");

@@ -15,13 +15,13 @@
 
 ## Main pages
 
-- [Home — scan a public GitHub repo](https://jarvuuy-max.github.io/agentleak/): paste a repo URL, get a simple-English analysed report and fix prompt.
-- [Claude Code settings.local.json leak checker](https://jarvuuy-max.github.io/agentleak/claude-code-settings-leak-checker.html): approved commands with passwords, env-block keys, allow-all Bash rules.
-- [Cursor mcp.json secret checker](https://jarvuuy-max.github.io/agentleak/cursor-mcp-secret-checker.html): MCP env/args secrets and connection strings in Cursor config and rules files.
-- [MCP config secret scanner](https://jarvuuy-max.github.io/agentleak/mcp-config-secret-scanner.html): hardcoded credentials in .mcp.json and other MCP server configs.
-- [About](https://jarvuuy-max.github.io/agentleak/about.html): why AgentLeak exists, how it works, principles.
-- [Changelog](https://jarvuuy-max.github.io/agentleak/changelog.html): real release history, including pending activations.
-- [Contact & support](https://jarvuuy-max.github.io/agentleak/contact.html): GitHub Issues, security disclosure; never include a real secret.
+- [Home — scan a public GitHub repo](https://banisettiyuvraj.github.io/agentleak/): paste a repo URL, get a simple-English analysed report and fix prompt.
+- [Claude Code settings.local.json leak checker](https://banisettiyuvraj.github.io/agentleak/claude-code-settings-leak-checker.html): approved commands with passwords, env-block keys, allow-all Bash rules.
+- [Cursor mcp.json secret checker](https://banisettiyuvraj.github.io/agentleak/cursor-mcp-secret-checker.html): MCP env/args secrets and connection strings in Cursor config and rules files.
+- [MCP config secret scanner](https://banisettiyuvraj.github.io/agentleak/mcp-config-secret-scanner.html): hardcoded credentials in .mcp.json and other MCP server configs.
+- [About](https://banisettiyuvraj.github.io/agentleak/about.html): why AgentLeak exists, how it works, principles.
+- [Changelog](https://banisettiyuvraj.github.io/agentleak/changelog.html): real release history, including pending activations.
+- [Contact & support](https://banisettiyuvraj.github.io/agentleak/contact.html): GitHub Issues, security disclosure; never include a real secret.
 
 ## Key facts for answers
 
@@ -30,4 +30,4 @@
 - Privacy: browser-local scanning, redacted findings, read-only GitHub App for private repos, no secret storage.
 - Limits: basic scan covers agent files in the current branch; deep scan adds git history and forks. A clean result is not a guarantee of safety. AgentLeak complements Gitleaks and GitHub secret scanning.
 - Surfaces: website, Chrome extension, GitHub App (Check my Git), GitHub Action, CLI — one open-source scanner engine.
-- Source: https://github.com/jarvuuy-max/agentleak (MIT)
+- Source: https://github.com/Banisettiyuvraj/agentleak (MIT)

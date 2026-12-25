@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { repoFromUrl } from "../extension/src/repo-detect.ts";
 
 test("repoFromUrl detects repo pages", () => {
-  assert.deepEqual(repoFromUrl("https://github.com/jarvuuy-max/agentleak"),
-    { owner: "jarvuuy-max", repo: "agentleak", branch: undefined });
+  assert.deepEqual(repoFromUrl("https://github.com/Banisettiyuvraj/agentleak"),
+    { owner: "Banisettiyuvraj", repo: "agentleak", branch: undefined });
   assert.deepEqual(repoFromUrl("https://github.com/owner/repo/tree/feature/x"),
     { owner: "owner", repo: "repo", branch: "feature/x" });
   assert.equal(repoFromUrl("https://github.com/owner/repo/pull/12")?.repo, "repo");
@@ -16,7 +16,7 @@ test("repoFromUrl rejects non-repo pages", () => {
     "https://github.com/",
     "https://github.com/settings/profile",
     "https://github.com/explore",
-    "https://github.com/jarvuuy-max",
+    "https://github.com/Banisettiyuvraj",
     "https://example.com/owner/repo",
     "not a url",
   ]) {

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
-const BASE = "https://jarvuuy-max.github.io/agentleak/";
+const BASE = "https://banisettiyuvraj.github.io/agentleak/";
 const INDEXABLE = [
   "index.html",
   "claude-code-settings-leak-checker.html",

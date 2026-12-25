@@ -6,15 +6,15 @@
 
 **Check your Git for secrets your AI coding agent leaked.**
 
-[![Live site](https://img.shields.io/badge/live-jarvuuy--max.github.io%2Fagentleak-FF5A3C)](https://jarvuuy-max.github.io/agentleak/)
+[![Live site](https://img.shields.io/badge/live-banisettiyuvraj.github.io%2Fagentleak-FF5A3C)](https://banisettiyuvraj.github.io/agentleak/)
 [![Tests](https://img.shields.io/badge/tests-51%20passing-0C7C74)](#development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-14181D)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.8.0-FF5A3C)](CHANGELOG.md)
 
-[Live demo](https://jarvuuy-max.github.io/agentleak/) ·
-[Check my Git](https://jarvuuy-max.github.io/agentleak/#check-my-git) ·
+[Live demo](https://banisettiyuvraj.github.io/agentleak/) ·
+[Check my Git](https://banisettiyuvraj.github.io/agentleak/#check-my-git) ·
 [Extension](#chrome-extension) ·
-[Pricing](https://jarvuuy-max.github.io/agentleak/#pricing) ·
+[Pricing](https://banisettiyuvraj.github.io/agentleak/#pricing) ·
 [Changelog](CHANGELOG.md)
 
 </div>
@@ -67,13 +67,13 @@ AgentLeak is built for exactly that surface:
 
 ### Website (no install)
 
-Open [jarvuuy-max.github.io/agentleak](https://jarvuuy-max.github.io/agentleak/),
+Open [banisettiyuvraj.github.io/agentleak](https://banisettiyuvraj.github.io/agentleak/),
 paste a public repo like `owner/repo`, press **Check leaks**.
 
 ### Chrome extension
 
 ```bash
-git clone https://github.com/jarvuuy-max/agentleak.git
+git clone https://github.com/Banisettiyuvraj/agentleak.git
 cd agentleak && npm install && npm run build:extension
 ```
 
@@ -97,7 +97,7 @@ Not published to npm yet — run from a clone or use the Action.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: jarvuuy-max/agentleak@main
+- uses: Banisettiyuvraj/agentleak@main
   with:
     fail-on-critical: "true"
 ```
@@ -137,8 +137,8 @@ flowchart LR
   history/forks with stated caps. “Clean” means no leaks found in scope —
   no scanner can guarantee a repo is safe.
 
-See [Privacy](https://jarvuuy-max.github.io/agentleak/privacy.html),
-[Terms](https://jarvuuy-max.github.io/agentleak/terms.html) and
+See [Privacy](https://banisettiyuvraj.github.io/agentleak/privacy.html),
+[Terms](https://banisettiyuvraj.github.io/agentleak/terms.html) and
 [SECURITY.md](SECURITY.md).
 
 ## Pricing
@@ -196,4 +196,4 @@ or synthetic examples only.
 
 ## Licence
 
-[MIT](LICENSE) © Yuvraj (jarvuuy-max)
+[MIT](LICENSE) © Yuvraj (Banisettiyuvraj)

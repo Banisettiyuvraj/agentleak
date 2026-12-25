@@ -1,6 +1,6 @@
 name: "AgentLeak — AI agent leak check"
 description: "Scan AI coding-agent files (Claude Code, Cursor, MCP configs) for leaked secrets. Redacted report, job summary, optional fail on critical."
-author: "jarvuuy-max"
+author: "Banisettiyuvraj"
 branding:
   icon: "eye"
   color: "red"

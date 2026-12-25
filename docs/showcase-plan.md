@@ -1,13 +1,13 @@
 # AgentLeak showcase plan — GitHub + LinkedIn
 
-For Yuvii (jarvuuy-max), Fedora. Honest positioning: a complete working
+For Yuvii (Banisettiyuvraj), Fedora. Honest positioning: a complete working
 product built by a student; pending activations (custom domain, checkout,
 Chrome Web Store, backend monitoring) are stated, not hidden. No fake
 metrics, users or testimonials anywhere.
 
 ## 1. Push to GitHub (existing repo, recommended)
 
-The repo `jarvuuy-max/agentleak` already exists and the site deploys from
+The repo `Banisettiyuvraj/agentleak` already exists and the site deploys from
 it, so update it in place — history, Pages and the GitHub App stay intact.
 
 ```bash
@@ -17,7 +17,7 @@ unzip ~/Downloads/agentleak-production.zip   # adjust path to where you saved it
 
 # 2. Clone your repo
 cd ~
-git clone https://github.com/jarvuuy-max/agentleak.git
+git clone https://github.com/Banisettiyuvraj/agentleak.git
 cd agentleak
 
 # 3. Copy pack contents over the clone (includes .github workflows)
@@ -46,7 +46,7 @@ cd ~/agentleak-pack/agentleak
 git init -b main
 git add -A
 git commit -m "AgentLeak v0.8.0"
-gh repo create jarvuuy-max/agentleak --public --source=. --push
+gh repo create Banisettiyuvraj/agentleak --public --source=. --push
 # then: Settings > Pages > Source: GitHub Actions
 ```
 
@@ -56,9 +56,9 @@ re-enable Pages and re-check the GitHub App homepage URL.
 ## 2. Repo settings (gh CLI)
 
 ```bash
-gh repo edit jarvuuy-max/agentleak \
+gh repo edit Banisettiyuvraj/agentleak \
   --description "Check your Git for secrets your AI coding agent leaked — analysed report per repo, fix prompt for your AI CLI, proof of closure." \
-  --homepage "https://jarvuuy-max.github.io/agentleak/" \
+  --homepage "https://banisettiyuvraj.github.io/agentleak/" \
   --add-topic ai-agents --add-topic secret-scanning --add-topic claude-code \
   --add-topic cursor --add-topic mcp --add-topic developer-tools \
   --add-topic chrome-extension --add-topic security --add-topic typescript
@@ -76,7 +76,7 @@ cd ~/agentleak
 git tag -a v1.0.0 -m "AgentLeak v1.0.0 — website, extension, Check my Git, closure proof, Action/CLI"
 git push origin v1.0.0
 gh release create v1.0.0 --title "AgentLeak v1.0.0" \
-  --notes "Discover → Close → Prove for AI-agent secret leaks. Live: https://jarvuuy-max.github.io/agentleak/ — see CHANGELOG.md. Pending: custom domain, checkout, Chrome Web Store listing."
+  --notes "Discover → Close → Prove for AI-agent secret leaks. Live: https://banisettiyuvraj.github.io/agentleak/ — see CHANGELOG.md. Pending: custom domain, checkout, Chrome Web Store listing."
 ```
 
 Attach `agentleak-extension.zip` (from `npm run build:extension`) to the
@@ -84,14 +84,14 @@ release so people can install without building.
 
 ## 4. Profile README snippet
 
-In `jarvuuy-max/jarvuuy-max` README:
+In `Banisettiyuvraj/Banisettiyuvraj` README:
 
 ```markdown
 ### 🔍 AgentLeak — check your Git for secrets your AI agent leaked
 Claude Code/Cursor save approved commands into repo files; passwords inside
 them get committed. AgentLeak scans agent files in your browser, explains
 findings in simple English, gives your AI a fix prompt, and proves closure.
-**Live:** https://jarvuuy-max.github.io/agentleak/ · **Code:** https://github.com/jarvuuy-max/agentleak
+**Live:** https://banisettiyuvraj.github.io/agentleak/ · **Code:** https://github.com/Banisettiyuvraj/agentleak
 ```
 
 ## 5. LinkedIn
@@ -102,7 +102,7 @@ carries the product.
 
 **Featured section entry:**
 - Title: `AgentLeak — Check your Git for secrets your AI coding agent leaked`
-- Link: https://jarvuuy-max.github.io/agentleak/
+- Link: https://banisettiyuvraj.github.io/agentleak/
 - Description: `Live product: browser-local scanner for Claude Code/Cursor/MCP config leaks, Chrome extension, GitHub App, closure proof receipts. Built end-to-end as a student; critical findings always free.`
 
 **Projects entry:**
@@ -140,8 +140,8 @@ UI Design.
 > Store listing. Everything else is live and open source (MIT).
 >
 > Try it on your own repo 👇
-> https://jarvuuy-max.github.io/agentleak/
-> Code: https://github.com/jarvuuy-max/agentleak
+> https://banisettiyuvraj.github.io/agentleak/
+> Code: https://github.com/Banisettiyuvraj/agentleak
 >
 > Feedback welcome — especially false positives/negatives on real repos.
 > #BuildInPublic #DevTools #CyberSecurity #AI #OpenSource

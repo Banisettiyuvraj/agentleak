@@ -6,16 +6,20 @@ Client ID set in `web/config.ts`. **Pending:** install the app on selected
 repos and run the live device-flow test (section 3 below) — including
 checking whether GitHub's device endpoints allow browser CORS from the
 static site. Steps 1–2 are kept for reference/recreation.
+The app is owned by the old `jarvuuy-max` account; the repo/site moved
+to `Banisettiyuvraj` (see `docs/migration-main-account.md`). The app is
+installable by any account, so install it on Banisettiyuvraj repos —
+name, slug and Client ID stay unchanged.
 
 No secret is ever pasted into chat or committed — the Client ID is public
 by design.
 
 ## 1. Create the GitHub App
 
-1. Open https://github.com/settings/apps/new (logged in as `jarvuuy-max`).
+1. Open https://github.com/settings/apps/new (logged in as `Banisettiyuvraj`).
 2. **GitHub App name:** `AgentLeakScan` (`AgentLeak` was already taken;
    final slug: `agentleakscan`).
-3. **Homepage URL:** `https://jarvuuy-max.github.io/agentleak/`
+3. **Homepage URL:** `https://banisettiyuvraj.github.io/agentleak/`
    (change later to the Student Pack custom domain).
 4. **Callback URL:** leave empty.
 5. **Request user authorization (OAuth) during installation:** leave unchecked.
@@ -48,7 +52,7 @@ by design.
 1. Open `https://github.com/apps/agentleakscan/installations/new`
 2. Choose **Only select repositories**, pick a few (include one private),
    click **Install**.
-3. Open https://jarvuuy-max.github.io/agentleak/#check-my-git
+3. Open https://banisettiyuvraj.github.io/agentleak/#check-my-git
 4. **Sign in with GitHub** → enter the code at github.com/login/device →
    approve.
 5. Your selected repos should list. **Check selected repos** → summary

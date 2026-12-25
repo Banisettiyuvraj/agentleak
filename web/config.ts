@@ -10,8 +10,8 @@
 export const GITHUB_APP_CLIENT_ID = "Iv23liQhj70ot1JMKZZb";
 export const GITHUB_APP_SLUG = "agentleakscan";
 
-export const SITE_URL = "https://jarvuuy-max.github.io/agentleak/";
-export const REPO_URL = "https://github.com/jarvuuy-max/agentleak";
+export const SITE_URL = "https://banisettiyuvraj.github.io/agentleak/";
+export const REPO_URL = "https://github.com/Banisettiyuvraj/agentleak";
 
 // ---------------------------------------------------------------------------
 // Payments (Slice 5 groundwork). See docs/payments-setup.md.

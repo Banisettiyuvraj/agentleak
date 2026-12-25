@@ -38,13 +38,13 @@ PRIVACY BY DESIGN
 • Secret values are never stored, sent to us, printed, or included in reports and fix prompts — findings are redacted.
 • Read-only: AgentLeak never writes to your repositories and does not use your GitHub login session.
 • Narrow permissions: github.com plus GitHub's public API/file hosts only. No all-sites access, no analytics, no account needed.
-• Open source (MIT): https://github.com/jarvuuy-max/agentleak
+• Open source (MIT): https://github.com/Banisettiyuvraj/agentleak
 
 FREE, WITH AN OPTIONAL LIFETIME PLAN
 The extension check, critical findings, fix steps and fix prompt are free — critical findings are never paywalled. Deep history/fork scans, closure proof receipts and monitoring live on the AgentLeak website with 5 free uses each; a one-time lifetime plan (no subscription) is planned. Nothing in this extension requires payment.
 
 HONEST LIMITS
-• Public repositories only in the extension. Private repos are covered by "Check my Git" sign-in on the website: https://jarvuuy-max.github.io/agentleak/#check-my-git
+• Public repositories only in the extension. Private repos are covered by "Check my Git" sign-in on the website: https://banisettiyuvraj.github.io/agentleak/#check-my-git
 • Basic scan checks current agent files on the default branch. Git-history and fork deep scans are on the website.
 • A clean result means no leaks were found in the files checked — it is not a guarantee that a repo is safe.
 • Unauthenticated GitHub API limits apply (about 60 checks/hour per IP).
@@ -54,8 +54,8 @@ HOW IT WORKS
 2. Open any public GitHub repository — it is detected automatically.
 3. Click "Check leaks" and read the report. If something leaked, rotate the key first, then hand the fix prompt to your AI agent and re-check.
 
-Website: https://jarvuuy-max.github.io/agentleak/
-Support: https://github.com/jarvuuy-max/agentleak/issues
+Website: https://banisettiyuvraj.github.io/agentleak/
+Support: https://github.com/Banisettiyuvraj/agentleak/issues
 ```
 
 ## Dashboard fields
@@ -64,9 +64,9 @@ Support: https://github.com/jarvuuy-max/agentleak/issues
 | --- | --- |
 | Category | Developer Tools |
 | Language | English |
-| Homepage URL | https://jarvuuy-max.github.io/agentleak/ |
-| Support URL | https://github.com/jarvuuy-max/agentleak/issues |
-| Privacy policy URL | https://jarvuuy-max.github.io/agentleak/privacy.html |
+| Homepage URL | https://banisettiyuvraj.github.io/agentleak/ |
+| Support URL | https://github.com/Banisettiyuvraj/agentleak/issues |
+| Privacy policy URL | https://banisettiyuvraj.github.io/agentleak/privacy.html |
 | Official URL (optional, needs domain verification) | leave blank until Student Pack domain is claimed + verified in Search Console |
 | Mature content | No |
 | In-app purchases | No (extension itself has no purchases; lifetime plan is a future website purchase — if dashboard asks about the item overall, answer per current state: no) |

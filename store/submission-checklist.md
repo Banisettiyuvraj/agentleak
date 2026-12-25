@@ -23,8 +23,8 @@
 - [ ] Screenshots: upload all 4 `store/screenshot-*.png` (1280×800, synthetic, labelled Sample)
 - [ ] Small promo tile: `store/promo-tile-440x280.png`
 - [ ] Marquee promo tile (optional): `store/marquee-1400x560.png`
-- [ ] Homepage URL: https://jarvuuy-max.github.io/agentleak/
-- [ ] Support URL: https://github.com/jarvuuy-max/agentleak/issues
+- [ ] Homepage URL: https://banisettiyuvraj.github.io/agentleak/
+- [ ] Support URL: https://github.com/Banisettiyuvraj/agentleak/issues
 - [ ] Official URL: leave blank until custom domain + Search Console verification
 
 ## Privacy practices tab (answers in `store/privacy-practices.md`)
@@ -33,7 +33,7 @@
 - [ ] Permission justification for every permission/host pasted
 - [ ] Remote code: **No**
 - [ ] Data-use: **no categories checked**, all 3 certifications checked
-- [ ] Privacy policy URL: https://jarvuuy-max.github.io/agentleak/privacy.html (must load publicly — verify in incognito)
+- [ ] Privacy policy URL: https://banisettiyuvraj.github.io/agentleak/privacy.html (must load publicly — verify in incognito)
 
 ## Distribution tab
 

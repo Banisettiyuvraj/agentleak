@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Security report (private)
-    url: https://github.com/jarvuuy-max/agentleak/security
+    url: https://github.com/Banisettiyuvraj/agentleak/security
     about: Report vulnerabilities privately. Never paste real secrets.
   - name: Live website
-    url: https://jarvuuy-max.github.io/agentleak/
+    url: https://banisettiyuvraj.github.io/agentleak/
     about: Try the scanner before filing.
