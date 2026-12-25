@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentLeak — Check leaks</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header>
+  <p class="brand"><span aria-hidden="true">◉</span> AgentLeak</p>
+  <p class="muted small">Check your Git for secrets your AI agent leaked. Scan runs locally in this panel; secrets are never stored or sent to us.</p>
+</header>
+
+<section aria-labelledby="repo-heading">
+  <h2 id="repo-heading">Repository</h2>
+  <p id="detected" class="muted" aria-live="polite">Open a GitHub repo page, or type one below.</p>
+  <form id="scan-form" novalidate>
+    <label for="repo-input">Public GitHub repo</label>
+    <div class="row">
+      <input id="repo-input" type="text" autocomplete="off" spellcheck="false" placeholder="owner/repo">
+      <button id="scan-button" type="submit">Check leaks</button>
+    </div>
+    <p class="muted small">Public repos only for now. Private repos need “Check my Git” sign-in, coming in a later slice — this extension does not use your GitHub login session.</p>
+    <p id="scan-error" class="error" role="alert" hidden></p>
+    <p id="scan-progress" class="muted" aria-live="polite" hidden></p>
+  </form>
+</section>
+
+<section aria-labelledby="folder-heading">
+  <h2 id="folder-heading">Check a local folder</h2>
+  <p class="muted small">Before you commit: pick your project folder. Only agent config files are read, on this device. Nothing is uploaded. (Folder only — zip files are not supported yet.)</p>
+  <label class="file-label" for="folder-input">Choose project folder</label>
+  <input id="folder-input" type="file" webkitdirectory multiple>
+</section>
+
+<section id="report" aria-live="polite" hidden></section>
+
+<footer>
+  <p class="muted small">
+    <a href="https://jarvuuy-max.github.io/agentleak/" target="_blank" rel="noopener">Website</a> ·
+    <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">Rate us: star on GitHub ★</a>
+  </p>
+  <p class="muted small">Permissions: github.com only, plus GitHub's public API/file hosts to fetch public agent files. No all-sites access.</p>
+</footer>
+
+<script src="panel.js" defer></script>
+</body>
+</html>

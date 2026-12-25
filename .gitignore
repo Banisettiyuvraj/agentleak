@@ -7,3 +7,5 @@ dist/
 CLAUDE.local.md
 *.log
 .DS_Store
+dist-extension/
+agentleak-extension.zip

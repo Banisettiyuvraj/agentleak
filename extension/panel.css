@@ -1,0 +1,30 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: #0b0f14; color: #e6edf3;
+  font: 14px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.brand { font-size: 18px; font-weight: 700; color: #ffb454; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 20px 0 8px; }
+h3 { font-size: 14px; margin: 16px 0 6px; }
+.muted { color: #9fb0c0; } .small { font-size: 12px; }
+.error { color: #f87171; }
+a { color: #ffb454; }
+.row { display: flex; gap: 8px; }
+input[type="text"], select { flex: 1; min-width: 0; background: #111820; color: #e6edf3;
+  border: 1px solid #2b3a48; border-radius: 8px; padding: 9px 10px; }
+button, .file-label { background: #ffb454; color: #14100a; border: 0; border-radius: 8px;
+  padding: 9px 14px; font-weight: 700; cursor: pointer; display: inline-block; }
+button.secondary { background: #1b2632; color: #e6edf3; border: 1px solid #2b3a48; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #ffb454; outline-offset: 2px; }
+#folder-input { display: block; margin-top: 8px; color: #9fb0c0; max-width: 100%; }
+.score { font-size: 34px; font-weight: 800; }
+.verdict-Critical { color: #f87171; } .verdict-Warning { color: #ffb454; } .verdict-Clean { color: #4ade80; }
+.card { background: #111820; border: 1px solid #2b3a48; border-radius: 10px; padding: 12px; margin: 10px 0; }
+.card.critical { border-color: #7f2d2d; } .card.warning { border-color: #6b5320; }
+code { background: #0b0f14; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+pre { white-space: pre-wrap; word-break: break-word; background: #0b0f14;
+  border: 1px solid #2b3a48; border-radius: 8px; padding: 10px; max-height: 260px; overflow: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.actions a.btn { background: #1b2632; color: #e6edf3; border: 1px solid #2b3a48;
+  border-radius: 8px; padding: 8px 12px; text-decoration: none; font-weight: 600; }
+footer { margin-top: 24px; border-top: 1px solid #2b3a48; padding-top: 10px; }

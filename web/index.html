@@ -13,6 +13,7 @@
   <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
   <nav aria-label="Main">
     <a href="#how">How it works</a>
+    <a href="#extension">Extension</a>
     <a href="#privacy">Privacy</a>
     <a href="#pricing">Pricing</a>
     <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
@@ -106,6 +107,19 @@
         </ul>
       </article>
     </div>
+  </section>
+
+  <section id="extension" class="section" aria-labelledby="extension-heading">
+    <h2 id="extension-heading">Chrome extension <span class="badge-soon">coming to the Chrome Web Store</span></h2>
+    <p>One click on any GitHub repo page: a “Check leaks” button opens a side panel with the analysed report and fix prompt — plus a local-folder check before you commit. Same scanner engine as this site, running locally in your browser.</p>
+    <p><strong>Permissions, plainly:</strong> github.com only, plus GitHub's public API and file hosts to fetch public agent files. No all-sites access, no reading your login session, no secret storage. Public repos only for now — private “Check my Git” sign-in is a later slice.</p>
+    <p>Until the store listing is live, load it unpacked from the open-source repo:</p>
+    <ol>
+      <li>Clone <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a>, run <code>npm install &amp;&amp; npm run build:extension</code></li>
+      <li>Open <code>chrome://extensions</code> (Brave: <code>brave://extensions</code>, Edge: <code>edge://extensions</code>), turn on <strong>Developer mode</strong></li>
+      <li><strong>Load unpacked</strong> → choose the <code>dist-extension</code> folder → pin AgentLeak</li>
+      <li>Open any public GitHub repo and click <strong>◉ Check leaks</strong></li>
+    </ol>
   </section>
 
   <section class="section" aria-labelledby="early-users">

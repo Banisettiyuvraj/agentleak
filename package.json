@@ -16,10 +16,12 @@
     "preview": "npm run build:web && node scripts/preview.mjs",
     "dev": "npm run preview",
     "scan": "node src/cli.ts",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "build:extension": "node scripts/make-icons.mjs && node scripts/build-extension.mjs",
+    "icons": "node scripts/make-icons.mjs"
   },
   "type": "module",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "devDependencies": {
     "esbuild": "^0.28.2"
   }

@@ -14,14 +14,16 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 1 (scanner core + public-scan website)
+## Status: Slice 2 (scanner core + website + Chrome extension)
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
 **in your browser**, and you get a simple-English analysed report, a
 "Fix it with your AI" prompt, and a share block. No backend, no sign-in,
-secrets never leave your device. The same engine will power the Chrome
-extension, GitHub App, Action, and CLI.
+secrets never leave your device. Slice 2 adds a Chrome extension (Manifest
+V3, side panel): a "Check leaks" button on GitHub repo pages, the same
+analysed report and fix prompt, and a local-folder check before you commit.
+The same engine will power the GitHub App, Action, and CLI.
 
 Implemented:
 
@@ -51,6 +53,7 @@ runtime dependencies; the website build uses esbuild (dev only).
 npm install                       # dev tooling (esbuild) for the website
 npm test                          # corpus + web logic tests
 npm run preview                   # build website, serve http://localhost:4173
+npm run build:extension           # build dist-extension/ + agentleak-extension.zip
 node src/cli.ts /path/to/repo     # scan a folder, redacted JSON report
 node src/cli.ts /path/to/repo --fix-prompt --agent=claude-code
 ```
@@ -78,6 +81,26 @@ console.log(report.score, report.verdict, report.summary);
 console.log(generateFixPrompt(report, "claude-code"));
 ```
 
+### Install the extension (unpacked, until Chrome Web Store listing)
+
+```bash
+npm install
+npm run build:extension
+```
+
+Then in Chrome/Brave/Edge: open `chrome://extensions`
+(`brave://extensions` / `edge://extensions`), enable **Developer mode**,
+click **Load unpacked**, and select the `dist-extension/` folder. Pin
+AgentLeak, open any public GitHub repo, and click **◉ Check leaks**
+(or the toolbar icon to open the side panel). The side panel also scans a
+local project folder before you commit (folder only, no zip yet).
+
+Extension permissions are narrow by design: `github.com` only, plus
+`api.github.com` and `raw.githubusercontent.com` to fetch public agent
+files; `sidePanel` + `storage` (remembers which repo you clicked). No
+all-sites access, no use of your GitHub login session — so private repos
+do not scan yet; that arrives with the read-only GitHub App slice.
+
 ## Privacy rules (non-negotiable)
 
 - Secret values are **never stored, logged, or printed** — findings carry
@@ -93,7 +116,7 @@ console.log(generateFixPrompt(report, "claude-code"));
 
 1. **Slice 0 — scanner core + corpus** ✅
 2. **Slice 1 — public repo URL scan on the web + analysed report + share loop** ✅ (this repo)
-3. Chrome extension: "Check leaks" button on GitHub repo pages
+3. **Slice 2 — Chrome extension: "Check leaks" button + side panel** ✅
 4. "Check my Git": GitHub App (read-only, selected repos), all-repo reports
 5. Rotation closure checklist + re-check + signed proof receipt
 6. Lifetime access (Sitepeel-style: core free forever, criticals never
