@@ -16,6 +16,14 @@ shell commands. AgentLeak is built for exactly that surface:
 
 ## Status: Slice 7 (all slices 0–7 built; activations pending — see below)
 
+**Website redesign (26 Dec 2026):** light warm-paper/coral/teal theme
+(#FAF6EE / #FF5A3C / #0C7C74, ink #14181D), sticky header, bold hero with
+labelled sample report card, surface/tool grid with Free and 5-free-use
+badges, 3-step how-it-works, fix-with-AI feature section, 2-card pricing,
+FAQ, dark CTA/footer. Original design (structure inspired by modern
+tool-landing pages); all functionality and element IDs preserved, legal/SEO
+pages share the same stylesheet.
+
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
 **in your browser**, and you get a simple-English analysed report, a

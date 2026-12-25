@@ -20,50 +20,193 @@
 <header class="site-header">
   <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
   <nav aria-label="Main">
+    <a href="#tools">Tools</a>
     <a href="#how">How it works</a>
     <a href="#check-my-git">Check my Git</a>
-    <a href="#library">Saved reports</a>
-    <a href="#watchlist">Watchlist</a>
-    <a href="#agency">Agency</a>
     <a href="#extension">Extension</a>
-    <a href="#privacy">Privacy</a>
     <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
     <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 </header>
 
 <main>
+  <!-- HERO -->
   <section class="hero">
-    <p class="eyebrow">Discover → Close → Prove</p>
-    <h1>Your AI coding agent may have leaked your keys. Check in 30 seconds.</h1>
-    <p class="lede">Claude Code, Cursor, Codex and friends save approved commands and config into repo files. If a command held a password or API key, the secret went with it — and got committed. Paste a public repo and we analyse the agent files, in your browser.</p>
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Discover → Close → Prove</p>
+      <h1>Your AI agent may have leaked your keys. <span class="hl">Check in 30 seconds.</span></h1>
+      <p class="lede">Claude Code, Cursor, Codex and friends save approved commands and config into repo files. If a command held a password or API key, the secret went with it — and got committed. Paste a public repo; we analyse the agent files, in your browser.</p>
 
-    <form id="scan-form" novalidate>
-      <label for="repo-input">Public GitHub repo URL</label>
-      <div class="scan-row">
-        <input id="repo-input" name="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false"
-               placeholder="github.com/owner/repo" aria-describedby="scan-hint scan-error">
-        <button id="scan-button" type="submit">Check leaks</button>
+      <form id="scan-form" novalidate>
+        <label for="repo-input">Public GitHub repo URL</label>
+        <div class="scan-row">
+          <input id="repo-input" name="repo" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="github.com/owner/repo" aria-describedby="scan-hint scan-error">
+          <button id="scan-button" type="submit">Check leaks →</button>
+        </div>
+        <p id="scan-hint" class="hint">No sign-in. Try our own repo:
+          <button type="button" class="linklike" id="try-own">jarvuuy-max/agentleak</button>
+          · Private repos? <a href="#check-my-git">Check my Git</a>.</p>
+        <p id="scan-error" class="error" role="alert" hidden></p>
+        <p id="scan-progress" class="progress" aria-live="polite" hidden></p>
+      </form>
+
+      <ul class="trust-row" aria-label="Privacy promises">
+        <li>✓ Scan runs in your browser</li>
+        <li>✓ Read-only</li>
+        <li>✓ Secrets never stored</li>
+        <li>✓ Criticals never paywalled</li>
+      </ul>
+    </div>
+
+    <aside class="sample-card" aria-label="Sample report — fictional example data">
+      <div class="sample-head">
+        <span class="sample-repo">acme/client-app</span>
+        <span class="pill pill-sample">Sample</span>
       </div>
-      <p id="scan-hint" class="hint">No sign-in. Try our own repo:
-        <button type="button" class="linklike" id="try-own">jarvuuy-max/agentleak</button>
-        · Public repos here, or <a href="#check-my-git">Check my Git</a> for all your repos including private.</p>
-      <p id="scan-error" class="error" role="alert" hidden></p>
-      <p id="scan-progress" class="progress" aria-live="polite" hidden></p>
-    </form>
-
-    <ul class="trust-row" aria-label="Privacy promises">
-      <li>Scan runs in your browser</li>
-      <li>Read-only, public files only</li>
-      <li>Secrets never stored or sent to us</li>
-      <li>Critical findings never paywalled</li>
-    </ul>
+      <div class="sample-score-row">
+        <div><span class="sample-score">38</span><span class="sample-of">/100</span>
+        <div class="sample-verdict">● Critical</div></div>
+        <ul class="sample-stats">
+          <li><b>2</b> live secrets</li>
+          <li><b>217 days</b> oldest exposure</li>
+          <li><b>4 forks</b> carry copies</li>
+        </ul>
+      </div>
+      <div class="sample-finding">
+        <span class="sev critical">Critical</span>
+        <p><b>Database password inside an approved command</b><br>
+        <code>.claude/settings.local.json</code> · <code>PGPASSWORD=••••••</code></p>
+      </div>
+      <div class="sample-finding warn">
+        <span class="sev warning">Warning</span>
+        <p><b>Allow-all Bash permission</b> — agent can run anything without asking.</p>
+      </div>
+      <p class="sample-do"><b>Do this now:</b> rotate the database password first, then hand the fix prompt to your AI.</p>
+      <p class="sample-note">Fictional example. Your real report appears below after a scan.</p>
+    </aside>
   </section>
 
   <section id="report" class="report" aria-live="polite" hidden></section>
 
+  <!-- SURFACES -->
+  <section id="tools" class="section">
+    <p class="eyebrow">One scanner, every surface</p>
+    <h2>Pick how you check</h2>
+    <p class="section-lede">Same open-source engine everywhere. Core checking is free for good; deep tools include 5 free uses each.</p>
+    <div class="tool-grid">
+      <article class="tool-card tint-peach">
+        <span class="pill pill-free">Free</span>
+        <h3>🌐 Public repo scan</h3>
+        <p>Paste any public GitHub URL. Simple-English report, risk score, redacted findings, fix prompt.</p>
+        <a href="#scan-form">Scan a repo ↑</a>
+      </article>
+      <article class="tool-card tint-mint">
+        <span class="pill pill-free">Free</span>
+        <h3>🐙 Check my Git</h3>
+        <p>Sign in with GitHub, scan all selected repos — private included — ranked worst-first.</p>
+        <a href="#check-my-git">Check my Git ↓</a>
+      </article>
+      <article class="tool-card tint-mint">
+        <span class="pill pill-free">Free</span>
+        <h3>🧩 Chrome extension</h3>
+        <p>“Check leaks” button on GitHub repo pages, side-panel report, local folder scan before commit.</p>
+        <a href="#extension">Get the extension ↓</a>
+      </article>
+      <article class="tool-card tint-peach">
+        <span class="pill pill-uses">5 free uses</span>
+        <h3>🕳️ Deep scan</h3>
+        <p>Git history, fork copies and exposure timeline — the leaks a basic scan can't see.</p>
+        <a href="#how">How deep scan works ↓</a>
+      </article>
+      <article class="tool-card tint-mint">
+        <span class="pill pill-uses">5 free uses</span>
+        <h3>✅ Closure + proof</h3>
+        <p>Rotation checklist, re-check diff, and a proof receipt you can show a client.</p>
+        <a href="#pricing">See what's included ↓</a>
+      </article>
+      <article class="tool-card tint-peach">
+        <span class="pill pill-free">Free</span>
+        <h3>⚙️ Action + CLI</h3>
+        <p>Open-source GitHub Action and CLI to block agent leaks in CI before they merge.</p>
+        <a href="https://github.com/jarvuuy-max/agentleak/blob/main/docs/action-usage.md" target="_blank" rel="noopener">Action usage ↗</a>
+      </article>
+    </div>
+  </section>
 
-  <section id="library" class="section" aria-labelledby="library-heading">
+  <!-- HOW -->
+  <section id="how" class="section band-mint">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps. No account for public repos.</h2>
+    <ol class="steps">
+      <li><span class="step-num">1</span><h3>Paste a repo</h3><p>We list its files through GitHub's public API and download only agent config files — never the whole repo.</p></li>
+      <li><span class="step-num">2</span><h3>We analyse locally</h3><p>The open-source scanner runs in your browser: key formats, passwords inside shell commands, MCP env/args, risky permissions.</p></li>
+      <li><span class="step-num">3</span><h3>Fix with your AI</h3><p>Simple-English report plus a ready fix prompt for Claude Code, Cursor, Codex or your CLI. Rotate first, then re-check.</p></li>
+    </ol>
+    <h3 class="chips-title">Files we check</h3>
+    <p class="chips" aria-label="Files checked">
+      <code>.claude/settings.local.json</code><code>.claude/settings.json</code><code>CLAUDE.md</code><code>AGENTS.md</code><code>.mcp.json</code><code>.cursor/mcp.json</code><code>.cursor/rules/</code><code>.codex/config.toml</code><code>.gemini/settings.json</code><code>.vscode/mcp.json</code><code>.windsurf/mcp.json</code><code>.github/copilot-instructions.md</code><code>.env</code><code>.gitignore</code>
+    </p>
+    <p class="muted">Basic scan scope: current files on the default branch. After a report, run the <strong>deep scan</strong> for git history, fork copies and exposure timeline (capped, partial results labelled) — a clean basic result is not a guarantee the whole repo is safe.</p>
+  </section>
+
+  <!-- FIX WITH AI -->
+  <section class="section feature">
+    <div>
+      <p class="eyebrow">Built for AI-built code</p>
+      <h2>Don't understand the report? Your AI will.</h2>
+      <p class="section-lede">Every report opens in simple English — <b>what happened, how bad, do this now</b> — then gives you one copyable prompt that tells your coding agent exactly what to fix, in order. No secret values in the prompt, ever. You rotate the key in the provider dashboard first; your agent cleans the repo; you re-check here.</p>
+      <ul class="ticks">
+        <li>Per-agent prompts: Claude Code, Cursor, Codex, Gemini CLI, Copilot</li>
+        <li>Downloadable <code>agentleak-fix.md</code> + ready terminal line</li>
+        <li>Hard rules baked in: never print or commit secret values</li>
+      </ul>
+    </div>
+    <div class="prompt-mock" aria-label="Example fix prompt, fictional">
+      <div class="prompt-head"><span>agentleak-fix.md</span><span class="pill pill-free">Free</span></div>
+      <pre># Fix my leaked secrets
+1. Remind me to rotate the database
+   password first (I do this myself).
+2. Remove .claude/settings.local.json
+   from git; add it to .gitignore.
+3. Move values to .env + .env.example.
+4. Never print secret values.
+5. Show the diff before committing.</pre>
+      <p class="sample-note">Example wording — your prompt is generated from your findings.</p>
+    </div>
+  </section>
+
+  <!-- CHECK MY GIT -->
+  <section id="check-my-git" class="section band-peach" aria-labelledby="cmg-heading">
+    <p class="eyebrow">All your repos at once</p>
+    <h2 id="cmg-heading">Check my Git <span class="badge-soon" id="cmg-badge">private included</span></h2>
+    <p class="section-lede">Sign in with GitHub and scan every repo you choose — public and private — in one go. One summary ranked worst-first, then a full analysed report per repo.</p>
+    <ul class="cards">
+      <li><strong>Read-only.</strong> The GitHub App asks only for Contents (read) on repositories <em>you select</em>. It cannot write code, open issues, or change settings.</li>
+      <li><strong>Token stays in your tab.</strong> Device-flow sign-in; token in session storage, sent only to api.github.com, cleared on sign-out or tab close. We have no server to send it to.</li>
+      <li><strong>Revoke anytime.</strong> Remove the app or change selected repos in your <a href="https://github.com/settings/installations" target="_blank" rel="noopener">GitHub installation settings</a>.</li>
+    </ul>
+    <div id="cmg-body" class="cmg" aria-live="polite"></div>
+  </section>
+
+  <!-- EXTENSION -->
+  <section id="extension" class="section" aria-labelledby="extension-heading">
+    <p class="eyebrow">In your browser toolbar</p>
+    <h2 id="extension-heading">Chrome extension <span class="badge-soon">coming to the Chrome Web Store</span></h2>
+    <p class="section-lede">One click on any GitHub repo page: a “Check leaks” button opens a side panel with the analysed report and fix prompt — plus a local-folder check before you commit. Same scanner engine, running locally.</p>
+    <p><strong>Permissions, plainly:</strong> github.com only, plus GitHub's public API and file hosts. No all-sites access, no reading your login session, no secret storage. Public repos only for now — private repos need <a href="#check-my-git">Check my Git</a>.</p>
+    <p>Until the store listing is live, load it unpacked from the open-source repo:</p>
+    <ol class="install-steps">
+      <li>Clone <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a>, run <code>npm install &amp;&amp; npm run build:extension</code></li>
+      <li>Open <code>chrome://extensions</code> (Brave/Edge equivalents), turn on <strong>Developer mode</strong></li>
+      <li><strong>Load unpacked</strong> → choose <code>dist-extension</code> → pin AgentLeak</li>
+      <li>Open any public GitHub repo and click <strong>◉ Check leaks</strong></li>
+    </ol>
+  </section>
+
+  <!-- WORKSPACE: library / watchlist / agency -->
+  <section id="library" class="section band-mint" aria-labelledby="library-heading">
     <h2 id="library-heading">Saved reports <span class="badge-soon">this browser only</span></h2>
     <p>Every scan saves its score, verdict and redacted finding summaries in this browser, so you can see progress and score trend after fixing. No account sync yet, and secret values are never saved.</p>
     <div id="library-body" class="library" aria-live="polite"></div>
@@ -71,104 +214,75 @@
 
   <section id="watchlist" class="section" aria-labelledby="watchlist-heading">
     <h2 id="watchlist-heading">Watchlist <span class="badge-soon">monitoring groundwork — this browser only</span></h2>
-    <p>Save repos here and re-check them in one click. You get change alerts (new criticals, score moves) compared with the last check.
+    <p>Save repos here and re-check them in one click, with change alerts (new criticals, score moves).
     <strong>Honest limit:</strong> this static site cannot monitor in the background or email you yet — weekly server monitoring is designed in
     <a href="https://github.com/jarvuuy-max/agentleak/blob/main/docs/monitoring-backend.md" target="_blank" rel="noopener">docs/monitoring-backend.md</a>
     and switches on with the backend. Until then, “Check watchlist now” is the real thing, on your click.</p>
     <div id="watchlist-body" class="library" aria-live="polite"></div>
   </section>
 
-  <section id="agency" class="section" aria-labelledby="agency-heading">
+  <section id="agency" class="section band-peach" aria-labelledby="agency-heading">
     <h2 id="agency-heading">Agency portfolio <span class="badge-soon">client labels + white-label export</span></h2>
-    <p>Every scanned or watched repo, grouped by client label, worst-first. Tag repos with a client name, then export a
-    white-label HTML report (print-to-PDF friendly) or a redacted CSV for your records. Built from the latest saved scan per repo in this browser — no secret values, ever.</p>
+    <p>Every scanned or watched repo, grouped by client label, worst-first. Export a white-label HTML report (print-to-PDF friendly) or redacted CSV. Built from the latest saved scan per repo in this browser — no secret values, ever.</p>
     <div id="agency-body" class="library" aria-live="polite"></div>
   </section>
 
-  <section id="check-my-git" class="section" aria-labelledby="cmg-heading">
-    <h2 id="cmg-heading">Check my Git <span class="badge-soon" id="cmg-badge">all your repos, private included</span></h2>
-    <p>Sign in with GitHub and scan every repo you choose — public and private — in one go. You get one summary ranked worst-first, then a full analysed report per repo.</p>
-    <ul class="cards">
-      <li><strong>Read-only.</strong> The GitHub App asks only for Contents (read) on repositories <em>you select</em>. It cannot write code, open issues, or change settings.</li>
-      <li><strong>Token stays in your tab.</strong> Sign-in uses GitHub's device flow. The token is kept in session storage, sent only to api.github.com, and cleared when you sign out or close the tab. We have no server to send it to.</li>
-      <li><strong>Revoke anytime.</strong> Remove the app or change selected repos in your <a href="https://github.com/settings/installations" target="_blank" rel="noopener">GitHub installation settings</a>.</li>
-    </ul>
-    <div id="cmg-body" class="cmg" aria-live="polite"></div>
-  </section>
-
-  <section id="how" class="section">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>Paste a public repo URL.</strong> We list its files through GitHub's public API and download only agent config files — never the whole repo.</li>
-      <li><strong>We analyse locally.</strong> The open-source AgentLeak scanner runs in your browser: known key formats, passwords hidden inside shell commands, MCP env/args, and risky agent permissions.</li>
-      <li><strong>You fix with your AI.</strong> Get a simple-English report plus a ready fix prompt to hand to Claude Code, Cursor, Codex or your CLI. Rotate first, then re-check.</li>
-    </ol>
-
-    <h3>What we check</h3>
-    <p class="chips" aria-label="Files checked">
-      <code>.claude/settings.local.json</code><code>.claude/settings.json</code><code>CLAUDE.md</code><code>AGENTS.md</code><code>.mcp.json</code><code>.cursor/mcp.json</code><code>.cursor/rules/</code><code>.codex/config.toml</code><code>.gemini/settings.json</code><code>.vscode/mcp.json</code><code>.windsurf/mcp.json</code><code>.github/copilot-instructions.md</code><code>.env</code><code>.gitignore</code>
-    </p>
-    <p class="muted">Basic scan scope: current files on the default branch. After a report, run the <strong>deep scan</strong> for git history, fork copies and exposure timeline (capped, partial results labelled) — a clean basic result is not a guarantee the whole repo is safe.</p>
-  </section>
-
+  <!-- PRIVACY -->
   <section id="privacy" class="section">
+    <p class="eyebrow">Trust, by design</p>
     <h2>Privacy, plainly</h2>
     <ul class="cards">
-      <li><strong>In your browser.</strong> Files go from GitHub to your device. Our server never sees your repo or your secrets — this page is a static site.</li>
-      <li><strong>Redacted always.</strong> Findings show a short prefix and length, never the secret value. The fix prompt contains no secret values either.</li>
+      <li><strong>In your browser.</strong> Files go from GitHub to your device. Our server never sees your repo or secrets — this page is a static site.</li>
+      <li><strong>Redacted always.</strong> Findings show a short prefix and length, never the value. The fix prompt contains no secret values either.</li>
       <li><strong>Read-only.</strong> We never write to your repo. Fixes are done by your own agent, under your control.</li>
       <li><strong>Open source.</strong> The scanner is MIT-licensed. Read the rules, run the CLI, check our work.</li>
     </ul>
   </section>
 
-  <section id="pricing" class="section" aria-labelledby="pricing-heading">
-    <h2 id="pricing-heading">Pricing</h2>
-    <p><strong>Critical safety information is never paywalled.</strong> We charge for depth, closure proof, portfolio and monitoring — not for knowing you leaked. No subscription, ever.</p>
-    <div class="cards pricing">
-      <article>
-        <h3>Free for good</h3>
+  <!-- PRICING -->
+  <section id="pricing" class="section band-mint" aria-labelledby="pricing-heading">
+    <p class="eyebrow">Simple pricing</p>
+    <h2 id="pricing-heading">Free to check. Pay once for depth.</h2>
+    <p class="section-lede"><strong>Critical safety information is never paywalled.</strong> We charge for depth, closure proof, portfolio and monitoring — not for knowing you leaked. No subscription, ever.</p>
+    <div class="pricing-grid">
+      <article class="price-card">
+        <span class="pill pill-free">Free for good</span>
         <p class="price">$0 <span class="muted">no card</span></p>
-        <ul>
-          <li>Public repo scan by URL</li>
-          <li>Extension repo check</li>
-          <li>Local folder scan before you commit</li>
-          <li>Check my Git basic scan, all your selected repos</li>
-          <li>Critical findings shown fully (redacted) + risk scores</li>
-          <li>Basic fix steps + simple-English report summary</li>
-          <li>“Fix it with your AI” prompt (all findings + per finding, per agent/CLI, <code>agentleak-fix.md</code>)</li>
-          <li>GitHub Action + open-source CLI</li>
-          <li>Clean badge</li>
+        <ul class="ticks">
+          <li>Public repo scan + extension check + local folder scan</li>
+          <li>Check my Git basic scan, all selected repos</li>
+          <li>Critical findings fully shown (redacted) + risk scores</li>
+          <li>Simple-English summary + basic fix steps</li>
+          <li>“Fix it with your AI” prompt + <code>agentleak-fix.md</code></li>
+          <li>GitHub Action + open-source CLI + clean badge</li>
         </ul>
-      </article>
-      <article>
-        <h3>Deep tools</h3>
-        <p class="price">5 free uses <span class="muted">each</span></p>
-        <ul>
+        <h3 class="deep-title">Deep tools — 5 free uses each</h3>
+        <ul class="ticks">
           <li>Deep history + fork exposure scan</li>
           <li>Full analysed report PDF (timeline, blast radius)</li>
-          <li>Rotation closure checklist + re-check + signed proof receipt</li>
-          <li>Agency portfolio view + white-label client report</li>
-          <li>Weekly monitoring alerts</li>
-          <li>Saved report library + score history</li>
+          <li>Rotation checklist + re-check + proof receipt</li>
+          <li>Agency portfolio + white-label client report</li>
+          <li>Weekly monitoring alerts · saved library + history</li>
         </ul>
-        <p class="muted">Uses will be per account, not per device; one finished run counts, opening a tool doesn't. Today metering is display-only in this browser and fixing is never blocked. Deep scan, watchlist and agency portfolio are live client-side; weekly email monitoring arrives with the backend.</p>
+        <p class="muted small">Uses will be per account; one finished run counts, opening a tool doesn't. Today metering is display-only in this browser and fixing is never blocked. Weekly email monitoring arrives with the backend.</p>
       </article>
-      <article>
-        <h3>Lifetime <span class="badge-soon" id="lifetime-badge">launching soon</span></h3>
+      <article class="price-card price-featured">
+        <span class="pill pill-uses">Lifetime <span id="lifetime-badge">· launching soon</span></span>
         <p class="price">$29 <span class="muted">one-time</span></p>
         <p><strong>Launch: $19 for the first 500 users.</strong> India: ₹999 via UPI-friendly checkout, coming later.</p>
-        <ul>
-          <li>Unlimited use of every deep tool above</li>
+        <ul class="ticks">
+          <li>Unlimited use of every deep tool</li>
           <li>Future updates included</li>
           <li>Pay once — no subscription, ever</li>
+          <li>Use your 5 free uses first, then decide</li>
         </ul>
         <div id="lifetime-cta" aria-live="polite"></div>
-        <p class="muted">Refunds, plainly: use the free uses to evaluate first — after purchase we don't offer voluntary refunds. Your statutory rights are unaffected. See <a href="refund.html">refund policy</a> before checkout.</p>
+        <p class="muted small">Refunds, plainly: evaluate with the free uses first — after purchase we don't offer voluntary refunds. Statutory rights unaffected. See <a href="refund.html">refund policy</a>.</p>
       </article>
     </div>
     <div class="licensebox" aria-labelledby="license-heading">
       <h3 id="license-heading">Already bought Lifetime? <span class="badge-soon">verification not live yet</span></h3>
-      <p>Checkout isn't open, so nobody has a real key yet. This box is groundwork: it checks a key's shape and saves it on this device for display only. It unlocks nothing — real verification will be server-side when Lifetime opens, because a browser-only check could be faked.</p>
+      <p>Checkout isn't open, so nobody has a real key yet. This box is groundwork: it checks a key's shape and saves it on this device for display only. It unlocks nothing — real verification will be server-side, because a browser-only check could be faked.</p>
       <form id="license-form" novalidate>
         <label for="license-input">License key</label>
         <div class="scan-row">
@@ -181,17 +295,19 @@
     </div>
   </section>
 
-  <section id="extension" class="section" aria-labelledby="extension-heading">
-    <h2 id="extension-heading">Chrome extension <span class="badge-soon">coming to the Chrome Web Store</span></h2>
-    <p>One click on any GitHub repo page: a “Check leaks” button opens a side panel with the analysed report and fix prompt — plus a local-folder check before you commit. Same scanner engine as this site, running locally in your browser.</p>
-    <p><strong>Permissions, plainly:</strong> github.com only, plus GitHub's public API and file hosts to fetch public agent files. No all-sites access, no reading your login session, no secret storage. Public repos only for now — private repos need <a href="#check-my-git">Check my Git</a> sign-in.</p>
-    <p>Until the store listing is live, load it unpacked from the open-source repo:</p>
-    <ol>
-      <li>Clone <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a>, run <code>npm install &amp;&amp; npm run build:extension</code></li>
-      <li>Open <code>chrome://extensions</code> (Brave: <code>brave://extensions</code>, Edge: <code>edge://extensions</code>), turn on <strong>Developer mode</strong></li>
-      <li><strong>Load unpacked</strong> → choose the <code>dist-extension</code> folder → pin AgentLeak</li>
-      <li>Open any public GitHub repo and click <strong>◉ Check leaks</strong></li>
-    </ol>
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <p class="eyebrow">Questions</p>
+    <h2>FAQ</h2>
+    <div class="faq-list">
+      <details><summary>Do you store my code or secrets?</summary><p>No. Public scans run in your browser; files come from GitHub to your device. Findings are redacted (short prefix + length), saved reports hold only redacted metadata in your browser, and we never use, publish or sell found secrets.</p></details>
+      <details><summary>Why are critical findings never paywalled?</summary><p>Knowing you leaked a live key is safety information. We charge for depth — history/fork scans, closure proof, agency portfolio, monitoring — not for the warning itself. The fix prompt is free too.</p></details>
+      <details><summary>My repo scanned clean. Am I safe?</summary><p>Clean means no leaks found in the agent files checked, within the stated scope. The basic scan covers current files; run the deep scan for git history and forks. No scanner can guarantee a repo is safe.</p></details>
+      <details><summary>I found a leak. What do I do first?</summary><p>Rotate or revoke the secret in the provider's dashboard first — deleting the file does not close the leak, because history and forks keep copies. Then clean the repo (the fix prompt helps), and re-check here for a proof receipt.</p></details>
+      <details><summary>Can it scan private repos?</summary><p>Yes, through Check my Git: a read-only GitHub App on repos you select, token kept only in your tab. The extension and public scan cover public repos only.</p></details>
+      <details><summary>How is this different from Gitleaks or GitHub secret scanning?</summary><p>Those are good general scanners. AgentLeak focuses on AI-agent files and passwords hidden inside approved shell commands, explains findings in simple English, gives your AI a fix prompt, and proves closure with a re-check receipt. Use both.</p></details>
+      <details><summary>Is it really one-time pricing?</summary><p>Yes — $29 lifetime ($19 launch), no subscription. Core checking stays free for good, deep tools include 5 free uses each so you can evaluate before paying.</p></details>
+    </div>
   </section>
 
   <section class="section" aria-labelledby="early-users">
@@ -200,11 +316,19 @@
       <a href="https://github.com/jarvuuy-max/agentleak/issues" target="_blank" rel="noopener">GitHub</a>
       and, with your permission, your words will appear here.</p>
   </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-band">
+    <h2>Check your Git before someone else does.</h2>
+    <p>Free, read-only, in your browser. Thirty seconds to know.</p>
+    <p class="cta-actions"><a class="btn btn-coral" href="#scan-form">Check leaks →</a>
+    <a class="btn btn-ghost" href="#check-my-git">Check my Git</a></p>
+  </section>
 </main>
 
 <footer>
-  <p>AgentLeak — Discover → Close → Prove. Open source (MIT) ·
-    <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a></p>
+  <p class="footer-brand"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak — Discover → Close → Prove</p>
+  <p>Open source (MIT) · <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a></p>
   <p>Free checkers: <a href="claude-code-settings-leak-checker.html">Claude Code settings leak checker</a> ·
     <a href="cursor-mcp-secret-checker.html">Cursor mcp.json secret checker</a> ·
     <a href="mcp-config-secret-scanner.html">MCP config secret scanner</a></p>
