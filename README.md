@@ -22,7 +22,11 @@ labelled sample report card, surface/tool grid with Free and 5-free-use
 badges, 3-step how-it-works, fix-with-AI feature section, 2-card pricing,
 FAQ, dark CTA/footer. Original design (structure inspired by modern
 tool-landing pages); all functionality and element IDs preserved, legal/SEO
-pages share the same stylesheet.
+pages share the same stylesheet. **Dark mode:** header toggle on every page,
+defaults to the OS `prefers-color-scheme`, explicit choice persists in
+`localStorage` (`agentleak-theme`), inline head script prevents theme flash;
+deep plum-charcoal palette (`#121016`) with coral/teal kept, via CSS
+variables in `web/styles.css` + shared `web/theme.ts`.
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned

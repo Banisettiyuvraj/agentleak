@@ -14,6 +14,16 @@ await build({
   outfile: "dist/assets/app.js",
 });
 
+// Shared light/dark theme toggle for every page (index + legal/SEO).
+await build({
+  entryPoints: ["web/theme.ts"],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  target: ["es2022"],
+  outfile: "dist/theme.js",
+});
+
 for (const f of [
   "index.html", "terms.html", "privacy.html", "refund.html",
   "claude-code-settings-leak-checker.html", "cursor-mcp-secret-checker.html",
