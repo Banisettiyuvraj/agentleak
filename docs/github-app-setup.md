@@ -1,13 +1,20 @@
 # GitHub App setup for "Check my Git" (Slice 3)
 
-Exact steps for Yuvii. Takes about 5 minutes. No secret is ever pasted into
-chat or committed — the Client ID below is public by design.
+**Status (26 Dec 2026): app created ✅** — name `AgentLeakScan` (the name
+`AgentLeak` was already taken on GitHub), slug `agentleakscan`, public
+Client ID set in `web/config.ts`. **Pending:** install the app on selected
+repos and run the live device-flow test (section 3 below) — including
+checking whether GitHub's device endpoints allow browser CORS from the
+static site. Steps 1–2 are kept for reference/recreation.
+
+No secret is ever pasted into chat or committed — the Client ID is public
+by design.
 
 ## 1. Create the GitHub App
 
 1. Open https://github.com/settings/apps/new (logged in as `jarvuuy-max`).
-2. **GitHub App name:** `AgentLeak` (if taken, try `AgentLeak by jarvuuy` —
-   note the final name; its slug goes in config).
+2. **GitHub App name:** `AgentLeakScan` (`AgentLeak` was already taken;
+   final slug: `agentleakscan`).
 3. **Homepage URL:** `https://jarvuuy-max.github.io/agentleak/`
    (change later to the Student Pack custom domain).
 4. **Callback URL:** leave empty.
@@ -30,15 +37,15 @@ chat or committed — the Client ID below is public by design.
    Do **not** generate or copy a client secret / private key — we don't use them.
 2. Open `web/config.ts` in this repo and set:
    ```ts
-   export const GITHUB_APP_CLIENT_ID = "Iv1.xxxxxxxxxxxxxxxx";
-   export const GITHUB_APP_SLUG = "agentleak"; // from the app URL: github.com/apps/<slug>
+   export const GITHUB_APP_CLIENT_ID = "Iv23liQhj70ot1JMKZZb";
+   export const GITHUB_APP_SLUG = "agentleakscan";
    ```
 3. Commit + push. GitHub Pages redeploys; "Check my Git" switches from
    *launching soon* to live sign-in automatically.
 
 ## 3. Install it on your repos and test
 
-1. Open `https://github.com/apps/<slug>/installations/new`
+1. Open `https://github.com/apps/agentleakscan/installations/new`
 2. Choose **Only select repositories**, pick a few (include one private),
    click **Install**.
 3. Open https://jarvuuy-max.github.io/agentleak/#check-my-git
@@ -64,6 +71,6 @@ needs only the public Client ID). The API calls themselves
 
 ## Revoke / change access
 
-- Selected repos: https://github.com/settings/installations → AgentLeak →
+- Selected repos: https://github.com/settings/installations → AgentLeakScan →
   Configure.
 - Full removal: same page → Uninstall. Tokens stop working immediately.

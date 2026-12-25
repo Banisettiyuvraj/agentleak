@@ -15,6 +15,9 @@ await build({
 });
 
 await cp("web/index.html", "dist/index.html");
+await cp("web/terms.html", "dist/terms.html");
+await cp("web/privacy.html", "dist/privacy.html");
+await cp("web/refund.html", "dist/refund.html");
 await cp("web/styles.css", "dist/styles.css");
 await cp("web/favicon.svg", "dist/favicon.svg");
-console.log("Built dist/ (index.html, styles.css, favicon.svg, assets/app.js)");
+console.log("Built dist/ (index.html, terms/privacy/refund.html, styles.css, favicon.svg, assets/app.js)");

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — AgentLeak</title>
+<meta name="description" content="AgentLeak privacy policy: scans run in your browser, secret values are never stored, what little data exists and where.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
+  <nav aria-label="Main">
+    <a href="./#pricing">Pricing</a>
+    <a href="terms.html">Terms</a>
+    <a href="refund.html">Refund policy</a>
+    <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="section legal">
+    <h1>Privacy policy</h1>
+    <p class="muted">Last updated: 26 December 2026.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li><strong>Scans run in your browser.</strong> Repository files go from GitHub to your device. This site is static — there is no AgentLeak server receiving your code.</li>
+      <li><strong>Secret values are never stored, logged, or sent to us.</strong> Findings show only a redacted prefix and length. Fix prompts and proof receipts contain no secret values.</li>
+      <li><strong>We never use a found secret</strong> to test it against any service, and we never publish, sell, or share findings.</li>
+    </ul>
+
+    <h2>What data exists, and where</h2>
+    <ul>
+      <li><strong>Public scan:</strong> your browser asks GitHub's public API for the repo's file list and downloads only agent config files. GitHub sees those requests under its own privacy policy.</li>
+      <li><strong>Check my Git:</strong> sign-in uses GitHub's device flow with a read-only GitHub App on repositories you select. The access token is kept only in your tab's session storage, sent only to <code>api.github.com</code>, and cleared on sign-out or tab close. You can revoke the app anytime in GitHub settings.</li>
+      <li><strong>Extension:</strong> runs locally, contacts only <code>github.com</code>, <code>api.github.com</code>, and <code>raw.githubusercontent.com</code>. It does not read your GitHub login session.</li>
+      <li><strong>Saved reports, checklists, metering, testimonial drafts, saved license key:</strong> stored only in your browser's local storage, as redacted metadata (repo name, score, finding types — never secret values). Clearing site data deletes them. There is no account sync yet.</li>
+      <li><strong>Waitlist:</strong> if you join via email or a GitHub issue, we receive only what you send. GitHub issues are public — don't put private details or secrets in them.</li>
+    </ul>
+
+    <h2>Payments (when checkout opens)</h2>
+    <p>Payment will be processed by a merchant-of-record provider named at checkout. That provider collects your payment and billing details under its own privacy policy; we never see or store card numbers. We would receive order details needed for entitlement (for example email, product, license key status).</p>
+
+    <h2>Analytics and cookies</h2>
+    <p>The site sets no advertising cookies and runs no third-party analytics trackers. Browser local/session storage is used only for the features above.</p>
+
+    <h2>Your rights</h2>
+    <p>Because scan data stays on your device, you control it: clear site data to delete it. For waitlist or future account/order data, contact us via <a href="https://github.com/jarvuuy-max/agentleak/issues" target="_blank" rel="noopener">GitHub</a> to access or delete it. Statutory privacy rights in your country are unaffected.</p>
+
+    <h2>Changes</h2>
+    <p>Material changes will be noted here with a new date — especially before any backend, account system, or payment launch changes what data we hold.</p>
+  </section>
+</main>
+<footer>
+  <p>AgentLeak — Discover → Close → Prove. <a href="./">Home</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a></p>
+</footer>
+</body>
+</html>

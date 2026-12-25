@@ -95,38 +95,63 @@
     </ul>
   </section>
 
-  <section id="pricing" class="section">
-    <h2>Pricing</h2>
+  <section id="pricing" class="section" aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading">Pricing</h2>
+    <p><strong>Critical safety information is never paywalled.</strong> We charge for depth, closure proof, portfolio and monitoring — not for knowing you leaked. No subscription, ever.</p>
     <div class="cards pricing">
       <article>
         <h3>Free for good</h3>
-        <p class="price">$0</p>
+        <p class="price">$0 <span class="muted">no card</span></p>
         <ul>
-          <li>Public repo scan + analysed report</li>
-          <li>Critical findings shown fully (redacted)</li>
-          <li>“Fix it with your AI” prompt</li>
-          <li>Clean badge, open-source CLI</li>
+          <li>Public repo scan by URL</li>
+          <li>Extension repo check</li>
+          <li>Local folder scan before you commit</li>
+          <li>Check my Git basic scan, all your selected repos</li>
+          <li>Critical findings shown fully (redacted) + risk scores</li>
+          <li>Basic fix steps + simple-English report summary</li>
+          <li>“Fix it with your AI” prompt (all findings + per finding, per agent/CLI, <code>agentleak-fix.md</code>)</li>
+          <li>GitHub Action + open-source CLI</li>
+          <li>Clean badge</li>
         </ul>
       </article>
       <article>
-        <h3>Deep tools <span class="badge-soon">closure live locally</span></h3>
-        <p class="price">5 free uses</p>
+        <h3>Deep tools</h3>
+        <p class="price">5 free uses <span class="muted">each</span></p>
         <ul>
-          <li>Rotation checklist + re-check + proof receipt</li>
-          <li>Saved reports in this browser</li>
-          <li>Git history + fork scan, agency portfolio, monitoring — coming</li>
-          <li>Metering is display-only until accounts/lifetime launch; fixing is never blocked</li>
+          <li>Deep history + fork exposure scan</li>
+          <li>Full analysed report PDF (timeline, blast radius)</li>
+          <li>Rotation closure checklist + re-check + signed proof receipt</li>
+          <li>Agency portfolio view + white-label client report</li>
+          <li>Weekly monitoring alerts</li>
+          <li>Saved report library + score history</li>
         </ul>
+        <p class="muted">Uses will be per account, not per device; one finished run counts, opening a tool doesn't. Today metering is display-only in this browser and fixing is never blocked — some deep tools above are still being built.</p>
       </article>
       <article>
-        <h3>Lifetime <span class="badge-soon">coming soon</span></h3>
-        <p class="price">Pay once</p>
+        <h3>Lifetime <span class="badge-soon" id="lifetime-badge">launching soon</span></h3>
+        <p class="price">$29 <span class="muted">one-time</span></p>
+        <p><strong>Launch: $19 for the first 500 users.</strong> India: ₹999 via UPI-friendly checkout, coming later.</p>
         <ul>
-          <li>Unlimited deep tools, future updates</li>
-          <li>No subscription, ever</li>
-          <li>Checkout not open yet — no card asked today</li>
+          <li>Unlimited use of every deep tool above</li>
+          <li>Future updates included</li>
+          <li>Pay once — no subscription, ever</li>
         </ul>
+        <div id="lifetime-cta" aria-live="polite"></div>
+        <p class="muted">Refunds, plainly: use the free uses to evaluate first — after purchase we don't offer voluntary refunds. Your statutory rights are unaffected. See <a href="refund.html">refund policy</a> before checkout.</p>
       </article>
+    </div>
+    <div class="licensebox" aria-labelledby="license-heading">
+      <h3 id="license-heading">Already bought Lifetime? <span class="badge-soon">verification not live yet</span></h3>
+      <p>Checkout isn't open, so nobody has a real key yet. This box is groundwork: it checks a key's shape and saves it on this device for display only. It unlocks nothing — real verification will be server-side when Lifetime opens, because a browser-only check could be faked.</p>
+      <form id="license-form" novalidate>
+        <label for="license-input">License key</label>
+        <div class="scan-row">
+          <input id="license-input" name="license" type="text" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+          <button type="submit" class="secondary">Save on this device</button>
+          <button type="button" class="secondary" id="license-clear" hidden>Remove saved key</button>
+        </div>
+        <p id="license-note" class="hint" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -154,6 +179,7 @@
 <footer>
   <p>AgentLeak — Discover → Close → Prove. Open source (MIT) ·
     <a href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">github.com/jarvuuy-max/agentleak</a></p>
+  <p><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a></p>
   <p class="muted">Never paste a real secret into an issue, report or chat. Rotate first.</p>
 </footer>
 

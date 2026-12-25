@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms — AgentLeak</title>
+<meta name="description" content="AgentLeak terms of use, in plain English: what the tool does, scan limits, lifetime scope, and your responsibilities.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="AgentLeak home"><span class="brand-mark" aria-hidden="true">◉</span> AgentLeak</a>
+  <nav aria-label="Main">
+    <a href="./#pricing">Pricing</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refund.html">Refund policy</a>
+    <a class="nav-cta" href="https://github.com/jarvuuy-max/agentleak" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="section legal">
+    <h1>Terms of use</h1>
+    <p class="muted">Last updated: 26 December 2026. Plain-English terms for AgentLeak, the tool that checks Git repositories for secrets leaked by AI coding agents.</p>
+
+    <h2>What AgentLeak is</h2>
+    <p>AgentLeak scans AI-agent configuration files in repositories you point it at (for example <code>.claude/</code>, <code>.cursor/</code>, <code>.mcp.json</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code>) and reports likely leaked secrets in redacted form, risky agent permissions, fix steps, and a fix prompt for your own AI tool. It is read-only: it never writes to your repository.</p>
+
+    <h2>Scan limits — read this</h2>
+    <ul>
+      <li>A scan checks a defined set of agent files, not every file in a repository. The basic scan covers current files on the default branch; git history, forks and exposure timeline are deep-scan features.</li>
+      <li><strong>A clean result is not a guarantee</strong> that a repository, account, or secret is safe. Detection is pattern- and context-based; it can miss secrets and can flag look-alikes.</li>
+      <li>AgentLeak does not test whether a found secret is still live, and never uses a found secret against any service.</li>
+      <li>Deleting a leaked secret from a repo does not fix the leak. You must rotate/revoke it in the provider's dashboard. That step is always yours.</li>
+    </ul>
+
+    <h2>Your responsibilities</h2>
+    <ul>
+      <li>Only scan repositories you own or have permission to scan.</li>
+      <li>Never paste a real secret into an issue, report, email, or chat — including to us.</li>
+      <li>Review any fix prompt before giving it to your AI tool, and review its changes before committing.</li>
+      <li>Keep your GitHub account and any license key secure.</li>
+    </ul>
+
+    <h2>Free, metered, and Lifetime</h2>
+    <ul>
+      <li>Core scanning and critical findings are free and are never paywalled.</li>
+      <li>Deep tools include 5 free uses each; after that they need Lifetime. Metering details are on the <a href="./#pricing">pricing section</a>.</li>
+      <li><strong>Lifetime</strong> means one payment for unlimited use of the metered features and future updates to AgentLeak as long as the product is offered. It is not a subscription and does not auto-renew. It does not promise the product will exist forever, and fair-use anti-abuse limits apply to everyone.</li>
+      <li>Lifetime is for one person/account unless we state otherwise at checkout. Don't share or resell license keys.</li>
+      <li>Prices may change for future buyers; a completed purchase keeps the terms shown at its checkout.</li>
+    </ul>
+
+    <h2>Payments</h2>
+    <p>When checkout opens, payment will be taken by a merchant-of-record provider (named at checkout), which is the legal seller for tax purposes and handles card payments. We never see or store your card details. See the <a href="refund.html">refund policy</a>.</p>
+
+    <h2>Open source</h2>
+    <p>The scanner engine and CLI are MIT-licensed. The hosted service, branding, and paid features are provided under these terms.</p>
+
+    <h2>Liability</h2>
+    <p>AgentLeak is provided “as is”, without warranties. To the maximum extent allowed by law, we are not liable for losses from leaked secrets, missed findings, false positives, downtime, or actions you or your AI tool take based on a report. Nothing in these terms limits liability that cannot legally be limited, or your statutory rights.</p>
+
+    <h2>Changes and contact</h2>
+    <p>We may update these terms; material changes will be noted here with a new date. Questions: open an issue on <a href="https://github.com/jarvuuy-max/agentleak/issues" target="_blank" rel="noopener">GitHub</a> (never include a real secret).</p>
+  </section>
+</main>
+<footer>
+  <p>AgentLeak — Discover → Close → Prove. <a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a></p>
+</footer>
+</body>
+</html>

@@ -14,7 +14,7 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 4 (scanner + website + extension + Check my Git + closure/proof)
+## Status: Slice 5 groundwork (scanner + website + extension + Check my Git + closure/proof + pricing/payments groundwork)
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
@@ -25,9 +25,10 @@ V3, side panel): a "Check leaks" button on GitHub repo pages, the same
 analysed report and fix prompt, and a local-folder check before you commit.
 Slice 3 adds "Check my Git": GitHub App device-flow sign-in (no backend,
 no client secret), scan all selected repos including private, account
-summary ranked worst-first. **Code is ready; it switches on when the
-GitHub App is created and its public Client ID is set in `web/config.ts`**
-— until then the site honestly shows "launching soon". Setup steps:
+summary ranked worst-first. **GitHub App `AgentLeakScan` created 26 Dec 2026** (`AgentLeak` was taken;
+slug `agentleakscan`) and its public Client ID is set in `web/config.ts`.
+**Pending:** install the app on selected repos and run the live device-flow
+test. Setup/status steps:
 [docs/github-app-setup.md](docs/github-app-setup.md). Note: GitHub's
 device-flow endpoints may block browser CORS; the site detects that and
 shows a clear error, with a tiny token-exchange worker on Student Pack
@@ -39,8 +40,17 @@ saved-report library with score trend, display-only 5-use metering, and a
 post-clean testimonial draft form. There is still no account backend:
 checklist/library/metering/testimonial data stays in the browser's
 localStorage, with redacted metadata only and never secret values.
-Metering does **not** block closure or receipts; enforcement is a Slice 5
-accounts/lifetime decision. The same engine will power the Action and CLI.
+Metering does **not** block closure or receipts. Slice 5 adds payments
+**groundwork** (no payment account chosen yet, checkout not open): full
+pricing section (free-for-good / 5 free uses each / Lifetime $29, $19 launch
+for first 500, India ₹999 later, criticals never paywalled, refund policy
+stated plainly), waitlist CTA while `CHECKOUT_URL` in `web/config.ts` is
+empty, display-only license-key entry stub (checks shape, unlocks nothing —
+real entitlement must be verified server-side), Terms/Privacy/Refund pages,
+and a merchant-of-record comparison with setup steps in
+[docs/payments-setup.md](docs/payments-setup.md) (recommendation: Dodo
+Payments; Paddle fallback; Lemon Squeezy closed to new sellers Nov 2026).
+The same engine will power the Action and CLI.
 
 Implemented:
 
@@ -140,10 +150,13 @@ do not scan in the extension; use Check my Git on the website.
 1. **Slice 0 — scanner core + corpus** ✅
 2. **Slice 1 — public repo URL scan on the web + analysed report + share loop** ✅ (this repo)
 3. **Slice 2 — Chrome extension: "Check leaks" button + side panel** ✅
-4. **Slice 3 — "Check my Git": GitHub App device flow, all-repo reports** ✅ code ready, awaiting GitHub App creation + Client ID (docs/github-app-setup.md)
+4. **Slice 3 — "Check my Git": GitHub App device flow, all-repo reports** ✅ app `AgentLeakScan` created + Client ID configured; install + live device-flow test pending (docs/github-app-setup.md)
 5. **Slice 4 — rotation closure checklist + re-check + proof receipt** ✅ local-first (no account backend yet)
-6. Lifetime access (Sitepeel-style: core free forever, criticals never
-   paywalled, limited heavy features, one-time unlock — no subscription)
+6. **Slice 5 — Lifetime + payments** 🔶 groundwork done (pricing, waitlist,
+   license stub, legal pages, provider comparison); checkout opens after
+   Yuvii picks a merchant of record and creates the product
+   (docs/payments-setup.md). Core free forever, criticals never paywalled,
+   one-time unlock, no subscription.
 7. Deep history/fork scan, weekly monitoring, agency portfolio
 8. GitHub Action + CLI release, benchmark vs Gitleaks/TruffleHog
 

@@ -178,7 +178,7 @@ function closureHtml(report: ScanReport, diff?: ClosureDiff): string {
       <span class="copied" id="recheck-note" aria-live="polite"></span>
     </div>
     <p class="muted">Closure metering: ${esc(meteringLabel(metering, "closure-recheck"))}.
-    Accounts/lifetime arrive in Slice 5; until then this is display only and never blocks fixing or proof.</p>
+    Lifetime checkout is not open yet (see Pricing); until server-side entitlement launches this is display only and never blocks fixing or proof.</p>
     ${diff?.receiptEligible ? `
     <div class="receiptbox">
       <h3>Proof receipt</h3>
@@ -763,6 +763,85 @@ async function cmgScan(token: string): Promise<void> {
   document.getElementById("cmg-signout")?.addEventListener("click", cmgSignOut);
 }
 
+// ---------------------------------------------------------------------------
+// Slice 5: pricing CTA (waitlist until real checkout) + license-key stub
+// ---------------------------------------------------------------------------
+import {
+  PAYMENT_PROVIDER,
+  CHECKOUT_URL,
+  PAYMENT_PRODUCT_ID,
+  WAITLIST_EMAIL,
+  REPO_URL,
+} from "./config.ts";
+import {
+  checkoutState,
+  waitlistText,
+  waitlistMailto,
+  saveLicenseKeyDisplayOnly,
+  loadLicenseKeyDisplayOnly,
+  clearLicenseKeyDisplayOnly,
+} from "./pricing.ts";
+
+function renderLifetimeCta(): void {
+  const box = document.getElementById("lifetime-cta");
+  if (!box) return;
+  const state = checkoutState({
+    provider: PAYMENT_PROVIDER,
+    checkoutUrl: CHECKOUT_URL,
+    productId: PAYMENT_PRODUCT_ID,
+    waitlistEmail: WAITLIST_EMAIL,
+  });
+  if (state.kind === "open") {
+    const badge = document.getElementById("lifetime-badge");
+    if (badge) badge.textContent = "checkout open";
+    box.innerHTML = `
+      <p><a class="btn" href="${esc(state.checkoutUrl)}" target="_blank" rel="noopener">Get Lifetime — pay once</a></p>
+      <p class="muted">Secure checkout by ${esc(state.provider)} (merchant of record). We never see or store your card details. Read the <a href="refund.html">refund policy</a> first.</p>`;
+    return;
+  }
+  const mailto = waitlistMailto(WAITLIST_EMAIL);
+  box.innerHTML = `
+    <p><strong>${esc(state.message)}</strong></p>
+    <div class="row">
+      ${mailto ? `<a class="btn" href="${esc(mailto)}">Join the waitlist by email</a>` : ""}
+      <a class="btn ${mailto ? "secondary" : ""}" href="${esc(REPO_URL)}/issues/new?title=${encodeURIComponent("AgentLeak Lifetime waitlist")}&body=${encodeURIComponent(waitlistText())}" target="_blank" rel="noopener">Join the waitlist on GitHub</a>
+      <button type="button" class="secondary" id="waitlist-copy">Copy waitlist text</button>
+    </div>
+    <p class="hint" id="waitlist-note" aria-live="polite">No payment, no card, no spam list — just a heads-up when checkout opens.</p>`;
+  document.getElementById("waitlist-copy")?.addEventListener("click", () => {
+    const note = document.getElementById("waitlist-note");
+    if (note) void copyText(waitlistText(), note);
+  });
+}
+
+function renderLicenseStub(): void {
+  const formEl = document.getElementById("license-form") as HTMLFormElement | null;
+  const inputEl = document.getElementById("license-input") as HTMLInputElement | null;
+  const note = document.getElementById("license-note");
+  const clearBtn = document.getElementById("license-clear") as HTMLButtonElement | null;
+  if (!formEl || !inputEl || !note || !clearBtn) return;
+  const saved = loadLicenseKeyDisplayOnly(storage);
+  if (saved) {
+    inputEl.value = saved;
+    clearBtn.hidden = false;
+    note.textContent = "A key is saved on this device (display only — verification not live, nothing unlocked).";
+  }
+  formEl.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const result = saveLicenseKeyDisplayOnly(storage, inputEl.value);
+    note.textContent = result.message;
+    clearBtn.hidden = !loadLicenseKeyDisplayOnly(storage);
+  });
+  clearBtn.addEventListener("click", () => {
+    clearLicenseKeyDisplayOnly(storage);
+    inputEl.value = "";
+    clearBtn.hidden = true;
+    note.textContent = "Saved key removed from this device.";
+  });
+}
+
+renderLifetimeCta();
+renderLicenseStub();
 renderLibrary();
 
 if (cmgBody) {
