@@ -14,7 +14,7 @@ shell commands. AgentLeak is built for exactly that surface:
 > Find the leak, get a simple-English analysed report per repo, hand a ready
 > fix prompt to your AI CLI, re-check, and keep proof of closure.
 
-## Status: Slice 3 (scanner + website + extension + Check my Git code)
+## Status: Slice 4 (scanner + website + extension + Check my Git + closure/proof)
 
 The scanner engine (Slice 0) plus a static website (Slice 1): paste a
 public GitHub repo URL, agent files are fetched from GitHub and scanned
@@ -31,8 +31,16 @@ GitHub App is created and its public Client ID is set in `web/config.ts`**
 [docs/github-app-setup.md](docs/github-app-setup.md). Note: GitHub's
 device-flow endpoints may block browser CORS; the site detects that and
 shows a clear error, with a tiny token-exchange worker on Student Pack
-hosting as the documented fallback. The same engine will power the
-Action and CLI.
+hosting as the documented fallback. Slice 4 adds local-first closure +
+proof on the static site: provider rotation checklists per finding,
+before/after re-check comparison, downloadable proof receipt
+(HTML/print-to-PDF + JSON, SHA-256 report hash, honest scope wording),
+saved-report library with score trend, display-only 5-use metering, and a
+post-clean testimonial draft form. There is still no account backend:
+checklist/library/metering/testimonial data stays in the browser's
+localStorage, with redacted metadata only and never secret values.
+Metering does **not** block closure or receipts; enforcement is a Slice 5
+accounts/lifetime decision. The same engine will power the Action and CLI.
 
 Implemented:
 
@@ -52,6 +60,12 @@ Implemented:
   summary (what happened / how bad / do this now).
 - Fix-prompt generator per agent (Claude Code, Cursor, Codex, Gemini CLI,
   Copilot) with no secret values inside.
+- Closure workflow: ordered provider checklists (Supabase, Stripe, AWS,
+  GitHub, GitLab, npm, OpenAI, Anthropic, Google, Slack, database,
+  private-key and generic), persisted locally by redacted finding identity.
+- Re-check diff (closed / still open / newly found), proof receipt when
+  criticals close, saved reports + trend, display-only metering, and a
+  permission-gated testimonial draft after a clean re-check.
 
 ## Try it
 
@@ -127,7 +141,7 @@ do not scan in the extension; use Check my Git on the website.
 2. **Slice 1 — public repo URL scan on the web + analysed report + share loop** ✅ (this repo)
 3. **Slice 2 — Chrome extension: "Check leaks" button + side panel** ✅
 4. **Slice 3 — "Check my Git": GitHub App device flow, all-repo reports** ✅ code ready, awaiting GitHub App creation + Client ID (docs/github-app-setup.md)
-5. Rotation closure checklist + re-check + signed proof receipt
+5. **Slice 4 — rotation closure checklist + re-check + proof receipt** ✅ local-first (no account backend yet)
 6. Lifetime access (Sitepeel-style: core free forever, criticals never
    paywalled, limited heavy features, one-time unlock — no subscription)
 7. Deep history/fork scan, weekly monitoring, agency portfolio

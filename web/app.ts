@@ -10,6 +10,31 @@ import {
   type ScanReport,
 } from "../src/scanner.ts";
 import { parseRepoInput, fetchRepoAgentFiles, ScanError, type FetchResult } from "./github.ts";
+import {
+  checklistForFinding,
+  checklistProgress,
+  getChecklist,
+  setChecklistStep,
+  providerForFinding,
+  diffReports,
+  buildProofReceipt,
+  finalizeReceipt,
+  receiptHtml,
+  receiptShareText,
+  loadSavedReports,
+  saveReportToLibrary,
+  deleteSavedReport,
+  scoreTrend,
+  loadMetering,
+  recordFeatureUse,
+  meteringLabel,
+  validateTestimonial,
+  saveTestimonial,
+  testimonialText,
+  type ClosureDiff,
+  type ProofReceipt,
+  type SavedReport,
+} from "./closure.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -22,6 +47,10 @@ const reportBox = $<HTMLElement>("report");
 
 let currentReport: ScanReport | null = null;
 let currentRepo = "";
+let currentFetched: FetchResult | null = null;
+let currentToken: string | undefined;
+let currentReceipt: ProofReceipt | null = null;
+const storage: Storage = localStorage;
 
 function esc(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({
@@ -42,6 +71,148 @@ async function copyText(text: string, note: HTMLElement): Promise<void> {
   }
   note.textContent = "Copied ✓";
   window.setTimeout(() => (note.textContent = ""), 2500);
+}
+
+function downloadFile(name: string, content: string, type: string): void {
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function renderLibrary(): void {
+  const box = document.getElementById("library-body");
+  if (!box) return;
+  const reports = loadSavedReports(storage);
+  const metering = loadMetering(storage);
+  if (!reports.length) {
+    box.innerHTML = `<p class="muted">No saved reports in this browser yet. Run a scan and AgentLeak will save the score, verdict and redacted finding summaries here — never secret values.</p>
+      <p class="muted">Saved-library metering: ${esc(meteringLabel(metering, "saved-library"))}.</p>`;
+    return;
+  }
+  box.innerHTML = `
+    <p class="muted">Saved only in this browser (localStorage). Metadata + redacted summaries only; no secret values, no account sync yet.
+    Metering: ${esc(meteringLabel(metering, "saved-library"))}.</p>
+    <ul class="library-list">
+      ${reports.map((r) => {
+        const trend = scoreTrend(reports, r.repo);
+        const trendText = trend.length > 1 ? ` · trend ${trend.map((t) => t.score).join(" → ")}` : "";
+        return `<li>
+          <div>
+            <strong>${esc(r.repo)}</strong>
+            <span class="muted">${esc(r.scannedAt.slice(0, 10))} · ${r.score}/100 · ${esc(r.verdict)} · ${r.counts.critical} critical · ${r.counts.warning} warning${esc(trendText)}</span>
+          </div>
+          <div class="row">
+            <button type="button" class="secondary library-view" data-id="${esc(r.id)}">View</button>
+            <button type="button" class="secondary library-delete" data-id="${esc(r.id)}">Delete</button>
+          </div>
+        </li>`;
+      }).join("")}
+    </ul>
+    <div id="library-detail" aria-live="polite"></div>`;
+  box.querySelectorAll<HTMLButtonElement>(".library-delete").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      deleteSavedReport(storage, btn.dataset.id ?? "");
+      renderLibrary();
+    });
+  });
+  box.querySelectorAll<HTMLButtonElement>(".library-view").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const entry = loadSavedReports(storage).find((r) => r.id === btn.dataset.id);
+      const detail = document.getElementById("library-detail");
+      if (!entry || !detail) return;
+      detail.innerHTML = savedReportHtml(entry);
+      detail.querySelector<HTMLButtonElement>(".library-rescan")?.addEventListener("click", () => {
+        input.value = entry.repo;
+        void runScan(entry.repo);
+      });
+    });
+  });
+}
+
+function savedReportHtml(r: SavedReport): string {
+  return `<article class="saved-detail">
+    <h3>${esc(r.repo)} — saved report</h3>
+    <p class="muted">${esc(r.scannedAt)}${r.branch ? ` · branch ${esc(r.branch)}` : ""} · ${r.filesScanned} files checked · score ${r.score}/100 · ${esc(r.verdict)}</p>
+    ${r.findings.length
+      ? `<ul>${r.findings.map((f) => `<li><strong>${esc(f.severity)}</strong> ${esc(f.type)} — <code>${esc(f.file)}${f.structuralPath ? ` · ${esc(f.structuralPath)}` : ""}</code>${f.redacted ? ` · <code>${esc(f.redacted)}</code>` : ""}</li>`).join("")}</ul>`
+      : `<p>No findings were saved for this scan.</p>`}
+    <div class="row"><button type="button" class="secondary library-rescan">Re-scan this repo</button></div>
+  </article>`;
+}
+
+function closureHtml(report: ScanReport, diff?: ClosureDiff): string {
+  const progress = checklistProgress(storage, currentRepo, report.findings);
+  const metering = loadMetering(storage);
+  const checklist = report.findings.length
+    ? report.findings.map((f, findingIndex) => {
+        const provider = providerForFinding(f);
+        const steps = checklistForFinding(f);
+        const state = getChecklist(storage, currentRepo, f);
+        return `<article class="checklist-card">
+          <h4>${esc(f.title)} <span class="muted">(${esc(provider.name)})</span></h4>
+          <p class="muted"><code>${esc(f.file)}${f.structuralPath ? ` · ${esc(f.structuralPath)}` : ""}</code>${f.redacted ? ` · <code>${esc(f.redacted)}</code>` : ""}</p>
+          <ol class="checklist">
+            ${steps.map((step, stepIndex) => `<li>
+              <label>
+                <input type="checkbox" class="closure-step" data-finding="${findingIndex}" data-step="${stepIndex}" ${state[stepIndex] ? "checked" : ""}>
+                <span><strong>${esc(step.label)}</strong><br>${esc(step.detail)}
+                ${step.url ? `<br><a href="${esc(step.url)}" target="_blank" rel="noopener">Open ${esc(provider.name)} dashboard ↗</a>` : ""}</span>
+              </label>
+            </li>`).join("")}
+          </ol>
+        </article>`;
+      }).join("")
+    : `<p>No open findings in this report. If you fixed leaks from an earlier scan, use re-check after a fresh scan with findings to compare before/after.</p>`;
+
+  return `<div class="closurebox" id="closure">
+    <h3>Close the leak</h3>
+    ${diff ? `<p class="closure-result" role="status"><strong>Re-check result:</strong> ${esc(diff.summary)}</p>` : ""}
+    <p class="muted">Ordered checklist per finding. Progress is saved in this browser by repo + redacted finding identity — never by secret value.
+    ${progress.total ? `Progress: <strong id="closure-progress">${progress.done}/${progress.total} steps done</strong>.` : ""}</p>
+    ${checklist}
+    <div class="row">
+      <button type="button" id="recheck-button">Re-check this repo</button>
+      <span class="copied" id="recheck-note" aria-live="polite"></span>
+    </div>
+    <p class="muted">Closure metering: ${esc(meteringLabel(metering, "closure-recheck"))}.
+    Accounts/lifetime arrive in Slice 5; until then this is display only and never blocks fixing or proof.</p>
+    ${diff?.receiptEligible ? `
+    <div class="receiptbox">
+      <h3>Proof receipt</h3>
+      <p>All critical findings from the previous scan are closed in this re-check. Download a tamper-evident receipt (SHA-256 hash) for yourself or a client.</p>
+      <p class="muted" id="receipt-hash">Computing receipt hash…</p>
+      <div class="row">
+        <button type="button" id="receipt-html">Download receipt HTML / PDF</button>
+        <button type="button" class="secondary" id="receipt-json">Download receipt JSON</button>
+        <button type="button" class="secondary" id="receipt-copy">Copy share summary</button>
+        <span class="copied" id="receipt-note" aria-live="polite"></span>
+      </div>
+      <p class="muted">Receipt metering: ${esc(meteringLabel(metering, "proof-receipt"))}.</p>
+      <p class="muted">Honest limit: this proves no remaining critical exposure was found in the basic-scan scope at re-check time. It does not prove no breach occurred.</p>
+    </div>` : ""}
+    ${diff && report.verdict === "Clean" ? `
+    <form id="testimonial-form" class="testimonialbox">
+      <h3>Help the next developer trust this</h3>
+      <p class="muted">Optional. Saved only in this browser until you copy/send it. We publish only real testimonials with permission — nothing is posted automatically.</p>
+      <label>Your words <textarea id="testimonial-quote" rows="3" placeholder="AgentLeak found a leaked key in my agent config and the fix prompt helped me close it."></textarea></label>
+      <div class="form-grid">
+        <label>Name <input id="testimonial-name" type="text" autocomplete="name"></label>
+        <label>Role / company <input id="testimonial-role" type="text" placeholder="Indie dev / agency lead"></label>
+        <label>GitHub or X handle <input id="testimonial-handle" type="text" placeholder="@handle"></label>
+      </div>
+      <label class="checkline"><input id="testimonial-permission" type="checkbox"> I give AgentLeak permission to publish this testimonial with my name/role/handle.</label>
+      <div class="row">
+        <button type="submit">Save testimonial draft</button>
+        <button type="button" class="secondary" id="testimonial-copy">Copy testimonial text</button>
+        <a class="btn secondary" id="testimonial-mailto" href="mailto:?subject=AgentLeak%20testimonial">Email it</a>
+        <span class="copied" id="testimonial-note" aria-live="polite"></span>
+      </div>
+      <p class="error" id="testimonial-error" role="alert" hidden></p>
+    </form>` : ""}
+  </div>`;
 }
 
 function findingHtml(f: Finding): string {
@@ -68,8 +239,17 @@ function shareText(report: ScanReport): string {
   return `I checked my repo with AgentLeak: ${report.score}/100 (${report.verdict}). It scans agent config files for leaked keys, in your browser. Check yours: ${link}`;
 }
 
-function renderReport(report: ScanReport, fetched: FetchResult): void {
+interface RenderOptions {
+  previousReport?: ScanReport;
+  diff?: ClosureDiff;
+  token?: string;
+}
+
+function renderReport(report: ScanReport, fetched: FetchResult, options: RenderOptions = {}): void {
   currentReport = report;
+  currentFetched = fetched;
+  currentToken = options.token;
+  currentReceipt = null;
   const secrets = report.findings.filter((f) => f.category === "secret" || f.category === "command-secret");
   const risks = report.findings.filter((f) => f.category === "authority" || f.category === "hygiene");
   const noAgentFiles = fetched.targetCount === 0;
@@ -111,6 +291,8 @@ function renderReport(report: ScanReport, fetched: FetchResult): void {
     ${fetched.skippedLarge ? `${fetched.skippedLarge} oversized file(s) were skipped. ` : ""}
     A clean result is not a guarantee the whole repo is safe.</p>
 
+    ${closureHtml(report, options.diff)}
+
     ${report.findings.length ? `
     <div class="fixbox">
       <h3>Fix it with your AI</h3>
@@ -142,8 +324,10 @@ function renderReport(report: ScanReport, fetched: FetchResult): void {
     </div>`}
 
     <div class="sharebox">
-      <h3>Tell a friend</h3>
-      <p class="muted">Most developers don't know their agent saves secrets into repo files. One share can save a friend's database.</p>
+      <h3>${options.diff?.receiptEligible ? "You closed a leak — tell a friend" : "Tell a friend"}</h3>
+      <p class="muted">${options.diff?.receiptEligible
+        ? "You just closed a critical leak. Tell a friend before theirs leaks."
+        : "Most developers don't know their agent saves secrets into repo files. One share can save a friend's database."}</p>
       <div class="row">
         <a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${enc(text)}">Share on X</a>
         <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(text)}">WhatsApp</a>
@@ -159,6 +343,98 @@ function renderReport(report: ScanReport, fetched: FetchResult): void {
 
   reportBox.hidden = false;
   reportBox.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Wire Slice 4 closure controls.
+  reportBox.querySelectorAll<HTMLInputElement>(".closure-step").forEach((box) => {
+    box.addEventListener("change", () => {
+      const finding = report.findings[Number(box.dataset.finding)];
+      if (!finding) return;
+      setChecklistStep(storage, currentRepo, finding, Number(box.dataset.step), box.checked);
+      const progress = checklistProgress(storage, currentRepo, report.findings);
+      const el = document.getElementById("closure-progress");
+      if (el) el.textContent = `${progress.done}/${progress.total} steps done`;
+    });
+  });
+  document.getElementById("recheck-button")?.addEventListener("click", () => {
+    void runRecheck(report, fetched, options.token);
+  });
+
+  if (options.diff?.receiptEligible && options.previousReport) {
+    const receiptDraft = buildProofReceipt(
+      currentRepo,
+      options.previousReport,
+      report,
+      options.diff,
+      fetched.branch,
+    );
+    void finalizeReceipt(receiptDraft)
+      .then((receipt) => {
+        currentReceipt = receipt;
+        const hashEl = document.getElementById("receipt-hash");
+        if (hashEl) hashEl.innerHTML = `SHA-256 report hash: <code>${esc(receipt.reportHash ?? "")}</code>`;
+      })
+      .catch(() => {
+        currentReceipt = receiptDraft;
+        const hashEl = document.getElementById("receipt-hash");
+        if (hashEl) hashEl.textContent = "Receipt ready; SHA-256 hash could not be computed in this browser context.";
+      });
+    const ensureReceipt = async (): Promise<ProofReceipt> => {
+      if (!currentReceipt) currentReceipt = await finalizeReceipt(receiptDraft).catch(() => receiptDraft);
+      return currentReceipt;
+    };
+    document.getElementById("receipt-html")?.addEventListener("click", async () => {
+      const receipt = await ensureReceipt();
+      recordFeatureUse(storage, "proof-receipt");
+      downloadFile(`agentleak-proof-${currentRepo.replace("/", "-")}.html`, receiptHtml(receipt), "text/html");
+    });
+    document.getElementById("receipt-json")?.addEventListener("click", async () => {
+      const receipt = await ensureReceipt();
+      recordFeatureUse(storage, "proof-receipt");
+      downloadFile(
+        `agentleak-proof-${currentRepo.replace("/", "-")}.json`,
+        JSON.stringify(receipt, null, 2),
+        "application/json",
+      );
+    });
+    document.getElementById("receipt-copy")?.addEventListener("click", async () => {
+      const receipt = await ensureReceipt();
+      await copyText(receiptShareText(receipt), $("receipt-note"));
+    });
+  }
+
+  const testimonialForm = document.getElementById("testimonial-form") as HTMLFormElement | null;
+  if (testimonialForm) {
+    const readDraft = () => ({
+      quote: $<HTMLTextAreaElement>("testimonial-quote").value,
+      name: $<HTMLInputElement>("testimonial-name").value,
+      role: $<HTMLInputElement>("testimonial-role").value,
+      handle: $<HTMLInputElement>("testimonial-handle").value,
+      permission: $<HTMLInputElement>("testimonial-permission").checked,
+    });
+    const showErrors = (errors: string[]) => {
+      const el = $("testimonial-error");
+      el.textContent = errors.join(" ");
+      el.hidden = !errors.length;
+      return !errors.length;
+    };
+    testimonialForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const draft = readDraft();
+      if (!showErrors(validateTestimonial(draft))) return;
+      const saved = saveTestimonial(storage, draft);
+      const mailto = document.getElementById("testimonial-mailto") as HTMLAnchorElement | null;
+      if (mailto) {
+        mailto.href = `mailto:?subject=${encodeURIComponent("AgentLeak testimonial")}&body=${encodeURIComponent(testimonialText(saved))}`;
+      }
+      $("testimonial-note").textContent = "Saved in this browser ✓";
+    });
+    document.getElementById("testimonial-copy")?.addEventListener("click", () => {
+      const draft = readDraft();
+      if (!showErrors(validateTestimonial(draft))) return;
+      const saved = saveTestimonial(storage, draft);
+      void copyText(testimonialText(saved), $("testimonial-note"));
+    });
+  }
 
   // Wire fix-prompt controls.
   const select = document.getElementById("agent-select") as HTMLSelectElement | null;
@@ -195,6 +471,39 @@ function renderReport(report: ScanReport, fetched: FetchResult): void {
   }
 }
 
+async function runRecheck(
+  previousReport: ScanReport,
+  previousFetched: FetchResult,
+  token?: string,
+): Promise<void> {
+  const note = document.getElementById("recheck-note");
+  const btn = document.getElementById("recheck-button") as HTMLButtonElement | null;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Re-checking…";
+  }
+  if (note) note.textContent = "Fetching the repo again and comparing before/after…";
+  try {
+    const ref = parseRepoInput(currentRepo);
+    ref.branch = previousFetched.branch;
+    const fetched = await fetchRepoAgentFiles(ref, fetch, undefined, { token });
+    const report = scanFiles(fetched.files, { repoName: currentRepo });
+    const diff = diffReports(currentRepo, previousReport, report);
+    recordFeatureUse(storage, "closure-recheck");
+    saveReportToLibrary(storage, currentRepo, report, fetched.branch);
+    renderLibrary();
+    renderReport(report, fetched, { previousReport, diff, token });
+  } catch (err) {
+    if (note) {
+      note.textContent = err instanceof ScanError ? err.message : "Re-check failed. Try again.";
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "Re-check this repo";
+    }
+  }
+}
+
 async function runScan(raw: string): Promise<void> {
   errorBox.hidden = true;
   reportBox.hidden = true;
@@ -210,6 +519,8 @@ async function runScan(raw: string): Promise<void> {
     progressBox.textContent = "Analysing in your browser — checking secrets, commands and permissions…";
     const report = scanFiles(fetched.files, { repoName: currentRepo });
     progressBox.hidden = true;
+    saveReportToLibrary(storage, currentRepo, report, fetched.branch);
+    renderLibrary();
     renderReport(report, fetched);
     const url = new URL(location.href);
     url.searchParams.set("repo", currentRepo);
@@ -405,6 +716,12 @@ async function cmgScan(token: string): Promise<void> {
     const el = document.getElementById("cmg-scan-progress");
     if (el && repo) el.textContent = `Checking ${Math.min(done + 1, total)}/${total}: ${repo.fullName}…`;
   });
+  for (const result of cmgResults) {
+    if (result.report) {
+      saveReportToLibrary(storage, result.repo.fullName, result.report, result.fetched?.branch);
+    }
+  }
+  renderLibrary();
   const s = summarizeAccount(cmgResults);
   renderCmg(`
     <h3>Your Git, ranked worst-first</h3>
@@ -438,13 +755,15 @@ async function cmgScan(token: string): Promise<void> {
       const r = cmgResults[Number(btn.dataset.i)];
       if (r?.report && r.fetched) {
         currentRepo = r.repo.fullName;
-        renderReport(r.report, r.fetched);
+        renderReport(r.report, r.fetched, { token });
       }
     });
   });
   document.getElementById("cmg-again")?.addEventListener("click", () => void cmgLoadRepos(token));
   document.getElementById("cmg-signout")?.addEventListener("click", cmgSignOut);
 }
+
+renderLibrary();
 
 if (cmgBody) {
   if (!isCheckMyGitConfigured()) {
