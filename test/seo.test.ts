@@ -66,7 +66,7 @@ test("one h1 per page; checker pages have 300+ words and internal links", () => 
     assert.equal((h.match(/<h1[\s>]/g) ?? []).length, 1, `${f} exactly one h1`);
     assert.match(h, /class="footer-grid"/, `${f} unified footer`);
     assert.match(h, /data-theme-toggle/, `${f} theme toggle`);
-    assert.match(h, /class="brand-mark" viewBox="0 0 64 64"/, `${f} inline logo mark`);
+    assert.match(h, /class="brand-mark"[^>]*viewBox="0 0 64 64"/, `${f} inline logo mark`);
   }
   for (const f of INDEXABLE.filter((x) => x.includes("checker") || x.includes("scanner"))) {
     const h = read(f);
